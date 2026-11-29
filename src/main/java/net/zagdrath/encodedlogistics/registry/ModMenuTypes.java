@@ -26,6 +26,7 @@ import net.zagdrath.encodedlogistics.menu.DriveBayMenu;
 import net.zagdrath.encodedlogistics.menu.FabricationTerminalMenu;
 import net.zagdrath.encodedlogistics.menu.FabricatorMenu;
 import net.zagdrath.encodedlogistics.menu.GatewayMenu;
+import net.zagdrath.encodedlogistics.menu.HandheldFabricationTerminalMenu;
 import net.zagdrath.encodedlogistics.menu.HandheldTerminalMenu;
 import net.zagdrath.encodedlogistics.menu.InventoryTapMenu;
 import net.zagdrath.encodedlogistics.menu.KeypunchMenu;
@@ -114,6 +115,9 @@ public final class ModMenuTypes {
 
     public static final Supplier<MenuType<HandheldTerminalMenu>> HANDHELD_TERMINAL = MENU_TYPES.register("handheld_terminal",
             () -> IMenuTypeExtension.create(HandheldTerminalMenu::new));
+    // A Fabrication Terminal menu (as the Rack Fabrication Console's), so JEI's transfer handler takes it.
+    public static final Supplier<MenuType<FabricationTerminalMenu>> HANDHELD_FABRICATION_TERMINAL = MENU_TYPES.register(
+            "handheld_fabrication_terminal", () -> IMenuTypeExtension.<FabricationTerminalMenu>create(HandheldFabricationTerminalMenu::new));
 
     public static final Supplier<MenuType<PointToPointMenu>> POINT_TO_POINT_LINK = MENU_TYPES.register("point_to_point_link",
             () -> IMenuTypeExtension.create(PointToPointMenu::new));

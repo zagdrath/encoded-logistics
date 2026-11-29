@@ -5,7 +5,7 @@ Save each image under `docs/site-src/images/` with the file name given; the next
 placeholder. PNG or JPEG, at the size given (or larger, same shape). Use the default resource pack, GUI scale 2 for
 screens (4 for close-ups), clear weather at noon, and the HUD hidden (F1) for world shots unless it says otherwise.
 
-61 placeholders; 61 still need an image.
+62 placeholders; 62 still need an image.
 
 ## Control Interface (`control/control-interface.html`)
 
@@ -173,6 +173,10 @@ screens (4 for close-ups), clear weather at noon, and the HUD hidden (F1) for wo
   - Shows: The rack screen with a Wireless Controller picked, APs tab: three Access Points, two online with client counts, one with no uplink
   - Angle: GUI scale 3
   - Alt text: The Wireless Controller panel's APs tab
+- [ ] **`images/networking/hd-access-point.png`** (1280x720)
+  - Shows: An Access Point and a High-Density Access Point side by side on a cable, both online
+  - Angle: Facing the wall, a little above
+  - Alt text: A High-Density Access Point on a wall
 - [ ] **`images/networking/wireless-bridge.png`** (1600x900)
   - Shows: A Wireless Bridge on the ground at a small outpost, active (window lit), a cable into its side running to a Drive Bay and an Access Terminal; the popup open showing its controller and lanes
   - Angle: Three blocks away, crosshair on the bridge

@@ -21,6 +21,7 @@ There are two separate wireless systems in the mod, and it's worth knowing which
 |---|---|
 | {{item wireless_controller}} | A 1U rack device: the network's wireless brain. Clients link to it |
 | {{item access_point}} | A radio on the network. Each one online gives the controller room for {{config rack.wirelessApClients default}} clients |
+| {{item hd_access_point}} | A bigger radio: room for {{config rack.wirelessHdApClients default}} clients |
 | {{item wireless_bridge}} | A client: whatever is cabled to it joins the controller's network |
 | {{item wireless_ingress_port}}, {{item wireless_egress_port}} | Clients: an Ingress or Egress Port with no cable |
 | {{item radio_module}} | A crafting component for all of the above |
@@ -41,7 +42,7 @@ The Wireless Controller is a 1U device for a [Server Rack](page:racks/server-rac
 - **Handheld Terminals** link to it by being used on its unit or anywhere on its rack; they then work anywhere. See
   {{page terminals/handheld}}.
 - **Admission:** the controller admits clients up to the slots its network's online Access Points give
-  ({{config rack.wirelessApClients}} each), oldest link first. Clients past the slots wait, "Over capacity", until slots
+  (each Access Point's slots: {{config rack.wirelessApClients}}, or {{config rack.wirelessHdApClients}} for a High-Density one), oldest link first. Clients past the slots wait, "Over capacity", until slots
   free up.
 - **Lanes:** each admitted client is a remote link from the controller's rack: a Wireless Bridge carries
   {{config rack.wirelessBridgeLanes default}} lanes, a Wireless Port or Small Wireless Bridge one.
@@ -78,6 +79,32 @@ through.
 
 Access Points don't need to be anywhere near the clients: range is unlimited. They only set how many clients the
 controller can take. Handheld Terminals don't need them at all.
+
+## High-Density Access Point {#hd-access-point}
+
+{{recipe hd_access_point}}
+
+A High-Density Access Point is a bigger Access Point for busy areas: one online gives its network's Wireless Controller
+{{config rack.wirelessHdApClients default}} client slots, where an Access Point gives {{config rack.wirelessApClients default}}.
+It's an Access Point stretched to 1.25 blocks across, mounted the same way: against a block face (usually the side of a
+cable), connecting only on that one side. It uses one lane and has unlimited range.
+
+- **Its ring** shows its state:
+
+  | Colour | Means |
+  |---|---|
+  | Blue | Online, carrying clients |
+  | White | Online, no clients |
+  | Yellow, blinking | Not on a running network, or the network has no Wireless Controller |
+  | Red | At capacity: it carries all {{config rack.wirelessHdApClients default}} clients it can |
+
+- **Its screen** (use it): **Clients** lists the clients it carries, with each one's name, type, distance and status,
+  and the count against its slots; **Settings** has its name and shows its controller, uplink and status.
+- Its slots are a **connection limit only**: every client it carries moves items, fluids, gases and energy at full rate.
+- Admitted clients are shared out among all online Access Points of both kinds, in turn. A client past every slot waits,
+  "Over capacity".
+
+{{screenshot file="networking/hd-access-point.png" alt="A High-Density Access Point on a wall" show="An Access Point and a High-Density Access Point side by side on a cable, both online" angle="Facing the wall, a little above" size="1280x720"}}
 
 ## Linking clients {#clients}
 
@@ -131,7 +158,10 @@ redstone modes and screen as a cabled port.
 
 - Its screen's title is the port's name, and a link light and signal bars sit under the redstone button.
 - It connects to no cable. It takes one lane over its link to the controller's rack and counts as **one client**.
-- It drains {{config storage.partDrain}} FE/t times {{config rack.wirelessEnergyMultiplier}}.
+- It drains {{config storage.partDrain}} FE/t times {{config rack.wirelessEnergyMultiplier}}. That's its only difference from
+  a cabled port: it moves items, fluids, gases and energy exactly as fast, at the same rates and interval (unless a server
+  turns on {{config rack.wirelessPortPenalty}}, which gives Wireless Ports their own `wirelessPort*` settings).
+- If a Wireless Port moves nothing, check that it's admitted: past its controller's slots it waits, "Over capacity".
 - **States:** off, linking, online, fault. Device names `WINGRESS01` and `WEGRESS01`.
 
 Handy for a single chest or machine far from any cable: one port, linked, and it's on the network.

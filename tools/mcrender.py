@@ -12,7 +12,7 @@ def load_tex(rl,frame=0):
     key=(p,frame)
     if key not in _tex:
         im=Image.open(p).convert('RGBA')
-        if im.height>im.width: n=im.height//im.width; im=im.crop((0,16*(frame%n),16,16*(frame%n)+16))
+        if im.height>im.width: n=im.height//im.width; w=im.width; im=im.crop((0,w*(frame%n),w,w*(frame%n)+w))   # frames are square at the texture's width
         _tex[key]=np.array(im)
     return _tex[key]
 VANILLA={'minecraft:block/orientable_with_bottom':{'textures':{},'elements':[{'from':[0,0,0],'to':[16,16,16],'faces':{

@@ -145,17 +145,21 @@ public class Config {
             .comment("Lanes each other cable part (ports, taps, sensors) uses.")
             .defineInRange("partLanes", 1, 0, 32);
 
+    public static final ModConfigSpec.IntValue PORT_OPERATION_INTERVAL = BUILDER
+            .comment("Ticks between an Ingress or Egress Port's operations (items, fluids and gases; energy moves every tick).")
+            .defineInRange("portOperationInterval", 5, 1, 200);
+
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> PORT_RATES = BUILDER
-            .comment("Items an Ingress or Egress Port moves per operation (one every 20 ticks), with 0, 1, 2 and 3 Throughput Modules.")
-            .defineList("portRates", List.of(4, 16, 32, 64), () -> 4, entry -> entry instanceof Integer value && value >= 0);
+            .comment("Items an Ingress or Egress Port moves per operation (one every portOperationInterval ticks), with 0, 1, 2 and 3 Throughput Modules.")
+            .defineList("portRates", List.of(16, 64, 128, 256), () -> 16, entry -> entry instanceof Integer value && value >= 0);
 
     public static final ModConfigSpec.DoubleValue PORT_ENERGY_PER_ITEM = BUILDER
             .comment("FE a port spends from its network for each item it moves.")
             .defineInRange("portEnergyPerItem", 0.5, 0.0, 1_000.0);
 
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> PORT_FLUID_RATES = BUILDER
-            .comment("mB of fluid or gas an Ingress or Egress Port moves per operation (one every 20 ticks), with 0, 1, 2 and 3 Throughput Modules.")
-            .defineList("portFluidRates", List.of(1_000, 4_000, 8_000, 16_000), () -> 1_000, entry -> entry instanceof Integer value && value >= 0);
+            .comment("mB of fluid or gas an Ingress or Egress Port moves per operation (one every portOperationInterval ticks), with 0, 1, 2 and 3 Throughput Modules.")
+            .defineList("portFluidRates", List.of(4_000, 16_000, 32_000, 64_000), () -> 4_000, entry -> entry instanceof Integer value && value >= 0);
 
     public static final ModConfigSpec.DoubleValue PORT_ENERGY_PER_BUCKET = BUILDER
             .comment("FE a port spends from its network for each 1,000 mB of fluid or gas it moves.")
@@ -163,7 +167,7 @@ public class Config {
 
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> PORT_ENERGY_RATES = BUILDER
             .comment("FE per tick an Ingress or Egress Port in Energy mode moves, with 0, 1, 2 and 3 Throughput Modules.")
-            .defineList("portEnergyRates", List.of(1_024, 4_096, 16_384, 65_536), () -> 1_024, entry -> entry instanceof Integer value && value >= 0);
+            .defineList("portEnergyRates", List.of(4_096, 16_384, 65_536, 262_144), () -> 4_096, entry -> entry instanceof Integer value && value >= 0);
 
     static {
         BUILDER.pop();
@@ -556,6 +560,10 @@ public class Config {
             .comment("Wireless Bridges and Wireless Ports each online Access Point lets a network's Wireless Controller serve.")
             .defineInRange("wirelessApClients", 8, 1, 256);
 
+    public static final ModConfigSpec.IntValue WIRELESS_HD_AP_CLIENTS = BUILDER
+            .comment("Wireless Bridges and Wireless Ports each online High-Density Access Point lets a network's Wireless Controller serve.")
+            .defineInRange("wirelessHdApClients", 32, 1, 256);
+
     public static final ModConfigSpec.IntValue WIRELESS_BRIDGE_LANES = BUILDER
             .comment("Lanes a Wireless Bridge carries between its Wireless Controller and what's cabled to it.")
             .defineInRange("wirelessBridgeLanes", 32, 1, 1_024);
@@ -563,6 +571,27 @@ public class Config {
     public static final ModConfigSpec.DoubleValue WIRELESS_ENERGY_MULTIPLIER = BUILDER
             .comment("Wireless Bridges and Wireless Ports drain this many times their cabled equivalent's (Network Bridge, Ingress / Egress Port).")
             .defineInRange("wirelessEnergyMultiplier", 2.0, 0.0, 100.0);
+
+    public static final ModConfigSpec.BooleanValue WIRELESS_PORT_PENALTY = BUILDER
+            .comment("Whether Wireless Ports use the wirelessPort* settings below instead of the cabled ports' (portOperationInterval, portRates...).",
+                    "Off (the default), a Wireless Port always moves exactly as fast as a cabled one.")
+            .define("wirelessPortPenalty", false);
+
+    public static final ModConfigSpec.IntValue WIRELESS_PORT_OPERATION_INTERVAL = BUILDER
+            .comment("With wirelessPortPenalty: ticks between a Wireless Port's operations; -1 follows portOperationInterval.")
+            .defineInRange("wirelessPortOperationInterval", -1, -1, 200);
+
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> WIRELESS_PORT_RATES = BUILDER
+            .comment("With wirelessPortPenalty: items a Wireless Port moves per operation, with 0-3 Throughput Modules; empty follows portRates.")
+            .defineListAllowEmpty("wirelessPortRates", List.of(), () -> 16, entry -> entry instanceof Integer value && value >= 0);
+
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> WIRELESS_PORT_FLUID_RATES = BUILDER
+            .comment("With wirelessPortPenalty: mB a Wireless Port moves per operation, with 0-3 Throughput Modules; empty follows portFluidRates.")
+            .defineListAllowEmpty("wirelessPortFluidRates", List.of(), () -> 4_000, entry -> entry instanceof Integer value && value >= 0);
+
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> WIRELESS_PORT_ENERGY_RATES = BUILDER
+            .comment("With wirelessPortPenalty: FE per tick a Wireless Port moves, with 0-3 Throughput Modules; empty follows portEnergyRates.")
+            .defineListAllowEmpty("wirelessPortEnergyRates", List.of(), () -> 4_096, entry -> entry instanceof Integer value && value >= 0);
 
     public static final ModConfigSpec.DoubleValue SMALL_WIRELESS_BRIDGE_DRAIN = BUILDER
             .comment("FE per tick a linked Small Wireless Bridge (on an Arcforge machine) drains from its network over the air.")

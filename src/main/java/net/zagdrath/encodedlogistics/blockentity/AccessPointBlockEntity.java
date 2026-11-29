@@ -14,6 +14,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -32,7 +33,8 @@ import net.zagdrath.encodedlogistics.wireless.WirelessState;
 
 // An Access Point: whether it's online (its lane on a running network), the name scripts know it by (AP01), and what its
 // block shows - checked every CHECK_INTERVAL ticks. The clients it carries are its share of its controller's admitted
-// ones, the online Access Points filling up in turn.
+// ones, the online Access Points (of both kinds: HdAccessPointBlockEntity extends this) filling up in turn, each to its
+// capacity().
 public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice, WirelessDevice {
     private static final int CHECK_INTERVAL = 20;
 
@@ -41,7 +43,17 @@ public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice
     private int timer;
 
     public AccessPointBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntityTypes.ACCESS_POINT.get(), pos, state);
+        this(ModBlockEntityTypes.ACCESS_POINT.get(), pos, state);
+    }
+
+    // For the High-Density Access Point's.
+    protected AccessPointBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    // The client slots it gives its controller while online.
+    public int capacity() {
+        return Config.WIRELESS_AP_CLIENTS.getAsInt();
     }
 
     public boolean isOnline() {
@@ -78,11 +90,12 @@ public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice
         }
     }
 
-    private NetworkRef network(ServerLevel level) {
+    protected NetworkRef network(ServerLevel level) {
         return ControllerStructures.networkOf(level, worldPosition);
     }
 
-    private void updateState(ServerLevel level) {
+    // Sets what its block shows.
+    protected void updateState(ServerLevel level) {
         BlockState state = getBlockState();
         if (!(state.getBlock() instanceof AccessPointBlock)) {
             return;
@@ -94,25 +107,14 @@ public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice
         }
     }
 
-    // How many of its controller's clients it carries: the online Access Points take them in turn, wirelessApClients each.
+    // How many of its controller's clients it carries: the online Access Points take them in turn, each up to its
+    // capacity().
     public int clients(MinecraftServer server) {
         if (!online || !(level instanceof ServerLevel serverLevel)) {
             return 0;
         }
-        NetworkRef network = network(serverLevel);
-        WirelessControllerDevice controller = Wireless.firstController(server, network);
-        if (controller == null) {
-            return 0;
-        }
-        int perAp = Config.WIRELESS_AP_CLIENTS.getAsInt(), left = controller.admittedCount();
-        for (AccessPointBlockEntity ap : ControllerStructures.onNetwork(server, network, AccessPointBlockEntity.class, true)) {
-            int carried = Math.min(perAp, Math.max(0, left));
-            if (ap == this) {
-                return carried;
-            }
-            left -= carried;
-        }
-        return 0;
+        WirelessControllerDevice controller = Wireless.firstController(server, network(serverLevel));
+        return controller != null ? controller.carriedBy(this).size() : 0;
     }
 
     @Override
@@ -122,7 +124,7 @@ public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice
     }
 
     // What it's mounted on (its uplink): the network block behind it, or none.
-    private Component uplink() {
+    public Component uplink() {
         if (level == null) {
             return Component.literal("-");
         }
@@ -132,7 +134,7 @@ public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice
 
     @Override
     public RackDeviceInfo describe(MinecraftServer server) {
-        int perAp = Config.WIRELESS_AP_CLIENTS.getAsInt(), clients = clients(server);
+        int perAp = capacity(), clients = clients(server);
         String controller = controllerName(server);
         RackDeviceInfo.Status status;
         Component text;
@@ -142,6 +144,9 @@ public class AccessPointBlockEntity extends BlockEntity implements NetworkDevice
         } else if (controller.isEmpty()) {
             status = RackDeviceInfo.Status.WARNING;
             text = Wireless.Problem.NO_CONTROLLER.text();
+        } else if (clients >= perAp && this instanceof HdAccessPointBlockEntity) {
+            status = RackDeviceInfo.Status.WARNING;
+            text = Component.translatable("hud.encodedlogistics.wireless.at_capacity");
         } else {
             status = RackDeviceInfo.Status.ONLINE;
             text = status.text();

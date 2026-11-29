@@ -22,6 +22,7 @@ import net.zagdrath.encodedlogistics.EncodedLogistics;
 import net.zagdrath.encodedlogistics.block.cable.NetworkCableBlock;
 import net.zagdrath.encodedlogistics.crafting.Schematic;
 import net.zagdrath.encodedlogistics.item.CableFacadeItem;
+import net.zagdrath.encodedlogistics.item.HandheldFabricationTerminalItem;
 import net.zagdrath.encodedlogistics.item.HandheldTerminalItem;
 import net.zagdrath.encodedlogistics.item.LinkCardItem;
 import net.zagdrath.encodedlogistics.item.RackElevationItem;
@@ -135,6 +136,8 @@ public final class ModItems {
     public static final DeferredItem<RackElevationItem> RACK_ELEVATION = ITEMS.registerItem("rack_elevation", RackElevationItem::new, p -> p.stacksTo(16));
     public static final DeferredItem<HandheldTerminalItem> HANDHELD_TERMINAL = ITEMS.registerItem("handheld_terminal", HandheldTerminalItem::new,
             p -> p.stacksTo(1));
+    public static final DeferredItem<HandheldFabricationTerminalItem> HANDHELD_FABRICATION_TERMINAL = ITEMS.registerItem(
+            "handheld_fabrication_terminal", HandheldFabricationTerminalItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<BlockItem> RELAY_ANTENNA = ITEMS.registerSimpleBlockItem(ModBlocks.RELAY_ANTENNA);
     public static final DeferredItem<BlockItem> EXCHANGE_SWITCH = ITEMS.registerSimpleBlockItem(ModBlocks.EXCHANGE_SWITCH);
     public static final DeferredItem<BlockItem> DIRECTORY_SERVER = ITEMS.registerSimpleBlockItem(ModBlocks.DIRECTORY_SERVER);
@@ -155,6 +158,7 @@ public final class ModItems {
     public static final DeferredItem<DisketteMagazineItem> DISKETTE_MAGAZINE = ITEMS.registerItem("diskette_magazine", DisketteMagazineItem::new,
             p -> p.stacksTo(1));
     public static final DeferredItem<BlockItem> ACCESS_POINT = ITEMS.registerSimpleBlockItem(ModBlocks.ACCESS_POINT);
+    public static final DeferredItem<BlockItem> HD_ACCESS_POINT = ITEMS.registerSimpleBlockItem(ModBlocks.HD_ACCESS_POINT);
     public static final DeferredItem<BlockItem> WIRELESS_BRIDGE = ITEMS.registerSimpleBlockItem(ModBlocks.WIRELESS_BRIDGE);
     public static final DeferredItem<BlockItem> WIRELESS_INGRESS_PORT = ITEMS.registerSimpleBlockItem(ModBlocks.WIRELESS_INGRESS_PORT);
     public static final DeferredItem<BlockItem> WIRELESS_EGRESS_PORT = ITEMS.registerSimpleBlockItem(ModBlocks.WIRELESS_EGRESS_PORT);

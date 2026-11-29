@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.zagdrath.encodedlogistics.Config;
 import net.zagdrath.encodedlogistics.block.DriveBayBlock;
 import net.zagdrath.encodedlogistics.block.cable.CableColor;
 import net.zagdrath.encodedlogistics.block.cable.CableConnection;
@@ -89,9 +90,13 @@ final class Phase2GameTests {
     // Module; it lights while moving.
     static void ingressPort(GameTestHelper helper) {
         rig(helper);
+        int stacks = 9, total = stacks * 64;
+        long[] before = new long[1];
         helper.startSequence()
                 .thenExecute(() -> {
-                    chest(helper).setItem(0, new ItemStack(Items.COBBLESTONE, 64));
+                    for (int slot = 0; slot < stacks; slot++) {
+                        chest(helper).setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+                    }
                     mount(helper, PartType.INGRESS_PORT);
                 })
                 .thenIdle(3)
@@ -102,14 +107,23 @@ final class Phase2GameTests {
                 })
                 .thenIdle(21)
                 .thenExecute(() -> {
-                    helper.assertTrue(storage(helper).count(COBBLESTONE) == 4, "Network has " + storage(helper).count(COBBLESTONE));
-                    helper.assertTrue(chest(helper).getItem(0).getCount() == 60, "Chest has " + chest(helper).getItem(0));
-                    part(helper, PortPart.class).modules().set(0, new ItemStack(ModItems.THROUGHPUT_MODULE.get()));
+                    // Whole operations at the no-module rate, nothing lost.
+                    PortPart port = part(helper, PortPart.class);
+                    long stored = storage(helper).count(COBBLESTONE);
+                    helper.assertTrue(stored > 0 && stored % port.rate() == 0 && stored <= (long) port.rate() * (24 / port.interval() + 1),
+                            "Network has " + stored + " (rate " + port.rate() + ")");
+                    helper.assertTrue(stored + chest(helper).countItem(Items.COBBLESTONE) == total, "Items lost: network " + stored);
+                    before[0] = stored;
+                    port.modules().set(0, new ItemStack(ModItems.THROUGHPUT_MODULE.get()));
                 })
                 .thenIdle(21)
                 .thenExecute(() -> {
-                    helper.assertTrue(storage(helper).count(COBBLESTONE) == 20, "Network has " + storage(helper).count(COBBLESTONE));
-                    helper.assertTrue(part(helper, PortPart.class).lit(), "Port not lit while moving");
+                    // A Throughput Module: more an operation than the 21 ticks could have moved without it.
+                    PortPart port = part(helper, PortPart.class);
+                    long moved = storage(helper).count(COBBLESTONE) - before[0];
+                    int without = (int) Config.PORT_RATES.get().getFirst() * (21 / port.interval() + 1);
+                    helper.assertTrue(moved > without, "Moved " + moved + " with a module, " + without + " possible without");
+                    helper.assertTrue(port.lit(), "Port not lit while moving");
                 })
                 .thenSucceed();
     }
@@ -129,11 +143,11 @@ final class Phase2GameTests {
                     helper.assertTrue(chest(helper).isEmpty(), "Empty filter sent items");
                     part(helper, PortPart.class).filter().set(0, new ItemStack(Items.STONE));
                 })
-                .thenIdle(21)
+                // Filtered to stone: all of it goes out (however fast the config has ports), and nothing else.
+                .thenWaitUntil(() -> helper.assertTrue(chest(helper).countItem(Items.STONE) == 32, "Chest has " + chest(helper).countItem(Items.STONE) + " stone"))
                 .thenExecute(() -> {
-                    helper.assertTrue(chest(helper).countItem(Items.STONE) == 4, "Chest has " + chest(helper).countItem(Items.STONE) + " stone");
                     helper.assertTrue(chest(helper).countItem(Items.COBBLESTONE) == 0, "Cobblestone went out");
-                    helper.assertTrue(storage(helper).count(STONE) == 28, "Network has " + storage(helper).count(STONE) + " stone");
+                    helper.assertTrue(storage(helper).count(STONE) == 0, "Network has " + storage(helper).count(STONE) + " stone");
                 })
                 .thenSucceed();
     }

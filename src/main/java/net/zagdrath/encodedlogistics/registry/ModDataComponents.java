@@ -91,6 +91,10 @@ public final class ModDataComponents {
     public static final Supplier<DataComponentType<UUID>> WIRELESS_LINK = DATA_COMPONENTS.registerComponentType("wireless_link",
             builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
 
+    // A Handheld Fabrication Terminal's crafting grid, kept in the item between uses (the nine slots, row by row).
+    public static final Supplier<DataComponentType<ItemContainerContents>> HANDHELD_GRID = DATA_COMPONENTS.registerComponentType("handheld_grid",
+            builder -> builder.persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC));
+
     // FE in a Handheld Terminal's battery.
     public static final Supplier<DataComponentType<Integer>> ENERGY = DATA_COMPONENTS.registerComponentType("energy",
             builder -> builder.persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT));

@@ -35,6 +35,11 @@ def items():
         'cases':[{'when':'linked','model':{'type':'minecraft:model','model':RL('item/handheld_terminal_linked')}},
                  {'when':'out_of_range','model':{'type':'minecraft:model','model':RL('item/handheld_terminal_out_of_range')}}],
         'fallback':{'type':'minecraft:model','model':RL('item/handheld_terminal')}}},f'{A}items/handheld_terminal.json')
+    n='handheld_fabrication_terminal'                                     # the same states, with its crafting grid
+    jd({'model':{'type':'minecraft:select','property':'minecraft:component','component':'encodedlogistics:handheld_link_state',
+        'cases':[{'when':'linked','model':{'type':'minecraft:model','model':RL(f'item/{n}_linked')}},
+                 {'when':'out_of_range','model':{'type':'minecraft:model','model':RL(f'item/{n}_out_of_range')}}],
+        'fallback':{'type':'minecraft:model','model':RL(f'item/{n}')}}},f'{A}items/{n}.json')
 def relay():
     P=T+'block/relay_antenna/'
     save(B.relay_front(),P+'front.png'); save(B.relay_side(),P+'side.png'); save(B.relay_top(),P+'top.png'); save(B.mast_tex(),P+'mast.png')
@@ -114,6 +119,7 @@ def recipes():
     shapeless('optical_transceiver',[E('fiberglass'),E('logic_die'),V('glass'),E('copper_foil'),E('gallium_ingot')],E('optical_transceiver'))
     shapeless('link_card',[E('schematic_card'),E('memory_die')],E('link_card'),2)
     shapeless('handheld_terminal',[E('access_terminal'),E('optical_transceiver'),E('tantalum_capacitor'),E('tantalum_capacitor'),E('circuit_substrate')],E('handheld_terminal'))
+    shapeless('handheld_fabrication_terminal',[E('handheld_terminal'),'minecraft:crafting_table',E('memory_die')],E('handheld_fabrication_terminal'))
     shapeless('fuzzy_match_module',[E('circuit_substrate'),E('memory_die'),V('string')],E('fuzzy_match_module'))
     shapeless('redstone_control_module',[E('circuit_substrate'),E('logic_die'),V('redstone_torch')],E('redstone_control_module'))
     shaped('relay_antenna',[' B ','POP','FBF'],{'B':V('iron_bars'),'P':E('processor_die'),'O':E('optical_transceiver'),'F':E('ferrite')},E('relay_antenna'))

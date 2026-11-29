@@ -2,14 +2,24 @@
 title: Handheld Terminal
 section: terminals
 order: 30
-summary: An Access Terminal you carry - linking it to a network, how far it reaches through Relay Antennas or a Wireless Controller, its battery and its signal bars.
-covers: [encodedlogistics:handheld_terminal]
+summary: An Access Terminal you carry, and the Handheld Fabrication Terminal with its crafting grid - linking one to a network, how far it reaches through Relay Antennas or a Wireless Controller, its battery and its signal bars.
+covers: [encodedlogistics:handheld_terminal, encodedlogistics:handheld_fabrication_terminal]
 ---
 The {{item handheld_terminal}} is an [Access Terminal](page:terminals/block-terminals) in your pocket. It opens the same
 storage screen, from anywhere its network can reach you. It needs three things to open: a **link** to a network,
 **reach** to that network (a Relay Antenna covering you, or a Wireless Controller), and **charge** in its battery.
 
 {{recipe handheld_terminal}}
+
+## Handheld Fabrication Terminal {#fabrication}
+
+The {{item handheld_fabrication_terminal}} is the same terminal with a [Fabrication Terminal](page:terminals/block-terminals)'s
+3x3 crafting grid under the storage grid. It links, reaches, charges and drains exactly as the Handheld Terminal does;
+everything on this page applies to both. The grid works as the Fabrication Terminal's (slots refill from the network,
+the clear button sends it back, JEI's "+" fills it), and what's left in the grid stays in the terminal when you close
+it. While its screen is open the terminal itself can't be moved out of its inventory slot.
+
+{{recipe handheld_fabrication_terminal}}
 
 ## Linking it {#linking}
 

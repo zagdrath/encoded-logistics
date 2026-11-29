@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "encodedlogistics:access_point",
+  "encodedlogistics:radio_module",
+  "encodedlogistics:radio_module",
+  "encodedlogistics:processor_die",
+  "encodedlogistics:optical_transceiver",
+  "encodedlogistics:tantalum_capacitor"
+ ],
+ "result": {
+  "id": "encodedlogistics:hd_access_point",
+  "count": 1
+ }
+}

@@ -29,7 +29,7 @@ import net.zagdrath.encodedlogistics.blockentity.AccessPointBlockEntity;
 import net.zagdrath.encodedlogistics.elcl.exec.ElclDevices;
 import net.zagdrath.encodedlogistics.item.HandheldLinkState;
 import net.zagdrath.encodedlogistics.item.HandheldTerminalItem;
-import net.zagdrath.encodedlogistics.menu.HandheldTerminalMenu;
+import net.zagdrath.encodedlogistics.menu.HandheldMenu;
 import net.zagdrath.encodedlogistics.multiblock.ControllerStructures;
 import net.zagdrath.encodedlogistics.multiblock.NetworkIndex.NetworkRef;
 import net.zagdrath.encodedlogistics.network.NodePos;
@@ -63,8 +63,8 @@ public class WirelessControllerDevice extends RackDevice {
     private UUID id = UUID.randomUUID();
     private final List<Linked> linked = new ArrayList<>();
     private final List<Client> clients = new ArrayList<>();
-    // As last worked out: the online Access Points and the clients they have room for (not saved).
-    private int accessPoints;
+    // As last worked out: the online Access Points, their slots in all and the clients they have room for (not saved).
+    private int accessPoints, apSlots;
     private Set<GlobalPos> admitted = Set.of();
     private List<RemoteLink> links = List.of();
     private int timer;
@@ -119,7 +119,7 @@ public class WirelessControllerDevice extends RackDevice {
         return stack.getItem() instanceof HandheldTerminalItem && link(player, stack);
     }
 
-    // The players with a Handheld Terminal open through this controller right now.
+    // The players with a Handheld (or Handheld Fabrication) Terminal open through this controller right now.
     public int connected(MinecraftServer server) {
         int count = 0;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -131,7 +131,7 @@ public class WirelessControllerDevice extends RackDevice {
     }
 
     private boolean connected(ServerPlayer player) {
-        return player.containerMenu instanceof HandheldTerminalMenu menu && id.equals(menu.wireless());
+        return player.containerMenu instanceof HandheldMenu menu && id.equals(menu.link().wireless());
     }
 
     // --- Wireless Bridges and Ports ---
@@ -193,8 +193,33 @@ public class WirelessControllerDevice extends RackDevice {
         return accessPoints;
     }
 
+    // The online Access Points' slots: each one's capacity() (wirelessApClients, or wirelessHdApClients for a
+    // High-Density one).
     public int slots() {
-        return accessPoints * Config.WIRELESS_AP_CLIENTS.getAsInt();
+        return apSlots;
+    }
+
+    // The clients an Access Point carries: its share of the admitted ones, in link order, the online Access Points
+    // filling up in turn, each to its capacity(). Empty for one that's offline or not on this controller's network.
+    public List<Client> carriedBy(AccessPointBlockEntity ap) {
+        if (rack() == null || !(rack().getLevel() instanceof ServerLevel level) || !ap.isOnline()) {
+            return List.of();
+        }
+        List<Client> serving = new ArrayList<>();
+        for (Client client : clients) {
+            if (admitted.contains(client.pos())) {
+                serving.add(client);
+            }
+        }
+        int from = 0;
+        for (AccessPointBlockEntity each : ControllerStructures.onNetwork(level.getServer(), network(), AccessPointBlockEntity.class, true)) {
+            int to = Math.min(serving.size(), from + each.capacity());
+            if (each == ap) {
+                return List.copyOf(serving.subList(Math.min(from, to), to));
+            }
+            from = to;
+        }
+        return List.of();
     }
 
     public int admittedCount() {
@@ -234,8 +259,11 @@ public class WirelessControllerDevice extends RackDevice {
             }
         }
         NetworkRef network = network();
-        int aps = isOnline() ? ControllerStructures.onNetwork(server, network, AccessPointBlockEntity.class, true).size() : 0;
-        int room = aps * Config.WIRELESS_AP_CLIENTS.getAsInt();
+        List<AccessPointBlockEntity> online = isOnline() ? ControllerStructures.onNetwork(server, network, AccessPointBlockEntity.class, true) : List.of();
+        int aps = online.size(), room = 0;
+        for (AccessPointBlockEntity ap : online) {
+            room += ap.capacity();
+        }
         Set<GlobalPos> serving = new LinkedHashSet<>();
         for (Client client : clients) {
             if (serving.size() >= room) {
@@ -251,8 +279,9 @@ public class WirelessControllerDevice extends RackDevice {
                 now.add(new RemoteLink(NodePos.of(client.pos()), client.kind() == WirelessClient.Kind.BRIDGE ? Config.WIRELESS_BRIDGE_LANES.getAsInt() : 1, true));
             }
         }
-        boolean shown = aps != accessPoints || !serving.equals(admitted);
+        boolean shown = aps != accessPoints || room != apSlots || !serving.equals(admitted);
         accessPoints = aps;
+        apSlots = room;
         admitted = serving;
         if (!now.equals(links)) {
             links = List.copyOf(now);
@@ -316,7 +345,6 @@ public class WirelessControllerDevice extends RackDevice {
     public void writePanel(ValueOutput output, ServerPlayer viewer) {
         MinecraftServer server = viewer.level().getServer();
         NetworkRef network = network();
-        int perAp = Config.WIRELESS_AP_CLIENTS.getAsInt();
         int left = admitted.size();
         ValueOutput.ValueOutputList aps = output.childrenList("aps");
         List<ElclDevices.Device> named = ElclDevices.list(server, network);
@@ -325,10 +353,10 @@ public class WirelessControllerDevice extends RackDevice {
             boolean online = ap.isOnline();
             child.putString("name", ap.deviceName().isEmpty() ? ap.getBlockState().getBlock().getName().getString() : ap.deviceName());
             child.putBoolean("online", online);
-            int carried = online ? Math.min(perAp, left) : 0;
+            int carried = online ? Math.min(ap.capacity(), left) : 0;
             left -= carried;
             child.putInt("clients", carried);
-            child.putInt("capacity", perAp);
+            child.putInt("capacity", ap.capacity());
         }
         ValueOutput.ValueOutputList list = output.childrenList("clients");
         Set<String> seen = new HashSet<>();

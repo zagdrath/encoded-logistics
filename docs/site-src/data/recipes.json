@@ -2172,6 +2172,23 @@
       }
     }
   },
+  "encodedlogistics:handheld_fabrication_terminal": {
+    "id": "encodedlogistics:handheld_fabrication_terminal",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        "encodedlogistics:handheld_terminal",
+        "minecraft:crafting_table",
+        "encodedlogistics:memory_die"
+      ],
+      "result": {
+        "id": "encodedlogistics:handheld_fabrication_terminal",
+        "count": 1
+      }
+    }
+  },
   "encodedlogistics:handheld_terminal": {
     "id": "encodedlogistics:handheld_terminal",
     "loaded": true,
@@ -2187,6 +2204,26 @@
       ],
       "result": {
         "id": "encodedlogistics:handheld_terminal",
+        "count": 1
+      }
+    }
+  },
+  "encodedlogistics:hd_access_point": {
+    "id": "encodedlogistics:hd_access_point",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        "encodedlogistics:access_point",
+        "encodedlogistics:radio_module",
+        "encodedlogistics:radio_module",
+        "encodedlogistics:processor_die",
+        "encodedlogistics:optical_transceiver",
+        "encodedlogistics:tantalum_capacitor"
+      ],
+      "result": {
+        "id": "encodedlogistics:hd_access_point",
         "count": 1
       }
     }
@@ -4157,6 +4194,111 @@
       "result": {
         "id": "encodedlogistics:radio_module",
         "count": 1
+      }
+    }
+  },
+  "encodedlogistics:raw_gallium_block": {
+    "id": "encodedlogistics:raw_gallium_block",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "###",
+        "###",
+        "###"
+      ],
+      "key": {
+        "#": "#c:raw_materials/gallium"
+      },
+      "result": {
+        "id": "encodedlogistics:raw_gallium_block",
+        "count": 1
+      }
+    }
+  },
+  "encodedlogistics:raw_gallium_from_raw_gallium_block": {
+    "id": "encodedlogistics:raw_gallium_from_raw_gallium_block",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        "#c:storage_blocks/raw_gallium"
+      ],
+      "result": {
+        "id": "encodedlogistics:raw_gallium",
+        "count": 9
+      }
+    }
+  },
+  "encodedlogistics:raw_neodymium_block": {
+    "id": "encodedlogistics:raw_neodymium_block",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "###",
+        "###",
+        "###"
+      ],
+      "key": {
+        "#": "#c:raw_materials/neodymium"
+      },
+      "result": {
+        "id": "encodedlogistics:raw_neodymium_block",
+        "count": 1
+      }
+    }
+  },
+  "encodedlogistics:raw_neodymium_from_raw_neodymium_block": {
+    "id": "encodedlogistics:raw_neodymium_from_raw_neodymium_block",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        "#c:storage_blocks/raw_neodymium"
+      ],
+      "result": {
+        "id": "encodedlogistics:raw_neodymium",
+        "count": 9
+      }
+    }
+  },
+  "encodedlogistics:raw_tantalum_block": {
+    "id": "encodedlogistics:raw_tantalum_block",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "###",
+        "###",
+        "###"
+      ],
+      "key": {
+        "#": "#c:raw_materials/tantalum"
+      },
+      "result": {
+        "id": "encodedlogistics:raw_tantalum_block",
+        "count": 1
+      }
+    }
+  },
+  "encodedlogistics:raw_tantalum_from_raw_tantalum_block": {
+    "id": "encodedlogistics:raw_tantalum_from_raw_tantalum_block",
+    "loaded": true,
+    "data": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        "#c:storage_blocks/raw_tantalum"
+      ],
+      "result": {
+        "id": "encodedlogistics:raw_tantalum",
+        "count": 9
       }
     }
   },

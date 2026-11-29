@@ -34,6 +34,7 @@ import net.zagdrath.encodedlogistics.block.cable.CableTier;
 import net.zagdrath.encodedlogistics.block.cable.NetworkCableBlock;
 import net.zagdrath.encodedlogistics.EncodedLogistics;
 import net.zagdrath.encodedlogistics.block.AccessPointBlock;
+import net.zagdrath.encodedlogistics.block.HdAccessPointBlock;
 import net.zagdrath.encodedlogistics.block.WirelessBridgeBlock;
 import net.zagdrath.encodedlogistics.block.WirelessPortBlock;
 import net.zagdrath.encodedlogistics.client.signal.SignalSounds;
@@ -82,7 +83,7 @@ public final class WirelessHud {
         if (minecraft.level != null && minecraft.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
             BlockState state = minecraft.level.getBlockState(hit.getBlockPos());
             var block = state.getBlock();
-            if (block instanceof AccessPointBlock || block instanceof WirelessBridgeBlock || block instanceof WirelessPortBlock
+            if (block instanceof AccessPointBlock || block instanceof HdAccessPointBlock || block instanceof WirelessBridgeBlock || block instanceof WirelessPortBlock
                     || block instanceof DiskDriveBlock || block instanceof TapeDriveBlock || block instanceof SignalBlock
                     || block instanceof ExchangeSwitchBlock || block instanceof DirectoryServerBlock || block instanceof OpticalMultiplexerBlock
                     || block instanceof OpticalAmplifierBlock || block instanceof NetworkCableBlock cable && cable.getTier() == CableTier.FIBER) {

@@ -51,10 +51,11 @@ def link_card(written):
         for x in range(16): out.putpixel((x,y),(0,0,0,0))
     for x in range(2,14): out.putpixel((x,14),H('#0C0D0F')+(255,))
     return grain(out,102,0.05,keep=set(band)|{H('#14181C')})
-def handheld(state):
+def handheld(state,fabrication=False):
     """Handheld Terminal: slate body lit top-left, bevelled screen, keypad, antenna nub top-right with a status light.
        unlinked: dark screen, grey light; linked: mint item-grid screen, green light; out of range: dimmed screen with
-       an amber no-signal mark, amber light."""
+       an amber no-signal mark, amber light. fabrication (the Handheld Fabrication Terminal): crafting-table tan keys, and
+       linked, a 3x3 grid with an arrow to its result on the screen."""
     im=img(); B=[g(0),g(2),g(3),g(4),g(5),g(6),g(7)]
     for y in range(3,15):
         for x in range(3,13):
@@ -67,7 +68,12 @@ def handheld(state):
         for x in range(5,11): put(im,x,y,H('#0E1A17'))
     for x in range(5,11): put(im,x,4,g(2)); put(im,x,10,g(6))
     for y in range(5,10): put(im,4,y,g(2)); put(im,11,y,g(6))
-    if state=='linked':
+    if state=='linked' and fabrication:
+        for y in (6,7,8):
+            for x in (5,6,7): put(im,x,y,MINT[3] if (x+y)%2 else MINT[2])
+        put(im,8,7,MINT[1]); put(im,10,7,MINT[3])                                     # arrow to the result
+        led=H('#3CE05A')
+    elif state=='linked':
         for x in range(5,11): put(im,x,5,MINT[1])
         for y in (7,9):
             for x in range(5,11,2): put(im,x,y,MINT[3] if (x+y)%3 else MINT[2])
@@ -79,16 +85,21 @@ def handheld(state):
     else:
         led=g(7)
     put(im,12,1,led)                                                                  # status light on the nub
+    WOOD=[H('#5A3A1C'),H('#9C6B36'),H('#C99A5B')]
     for y in (12,):                                                                   # keypad
-        for x in range(5,11,2): put(im,x,y,g(7)); put(im,x,y+1,g(3))
+        for x in range(5,11,2):
+            if fabrication: put(im,x,y,WOOD[2]); put(im,x,y+1,WOOD[0])
+            else: put(im,x,y,g(7)); put(im,x,y+1,g(3))
     for y in range(2,16):
         for x in range(2,14):
             if im.getpixel((x,y))[3]: continue
             if any(0<=x+dx<16 and 0<=y+dy<16 and im.getpixel((x+dx,y+dy))[3] for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))): put(im,x,y,H('#0C0D0F'))
     for (x,y) in ((9,1),(9,2),(12,2),(11,0),(10,-1)): 
         if 0<=y and not im.getpixel((x,y))[3]: put(im,x,y,H('#0C0D0F'))
-    return grain(im,103,0.08,keep={H('#0E1A17'),led})
+    return grain(im,103,0.08,keep={H('#0E1A17'),led}|(set(WOOD) if fabrication else set()))
 ITEMS={'optical_transceiver':transceiver,'link_card':lambda: link_card(False),'link_card_written':lambda: link_card(True),
        'handheld_terminal':lambda: handheld('unlinked'),'handheld_terminal_linked':lambda: handheld('linked'),
        'handheld_terminal_out_of_range':lambda: handheld('out_of_range'),
+       'handheld_fabrication_terminal':lambda: handheld('unlinked',True),'handheld_fabrication_terminal_linked':lambda: handheld('linked',True),
+       'handheld_fabrication_terminal_out_of_range':lambda: handheld('out_of_range',True),
        'fuzzy_match_module':lambda: module('fuzzy_match'),'redstone_control_module':lambda: module('redstone_control')}

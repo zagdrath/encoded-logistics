@@ -276,6 +276,7 @@ public final class ItemInfoTooltips {
             case "relay_antenna" -> new Object[] { Config.RELAY_BASE_RANGE.getAsInt() };
             case "network_bridge" -> new Object[] { Config.BRIDGE_LANES.getAsInt() };
             case "access_point" -> new Object[] { Config.WIRELESS_AP_CLIENTS.getAsInt() };
+            case "hd_access_point" -> new Object[] { Config.WIRELESS_HD_AP_CLIENTS.getAsInt() };
             case "wireless_bridge" -> new Object[] { Config.WIRELESS_BRIDGE_LANES.getAsInt() };
             case "optical_multiplexer", "optical_multiplexer_rack" -> new Object[] { Config.MULTIPLEXER_CHANNELS.getAsInt() };
             case "access_card" -> new Object[] { Config.ACCESS_CARD_LANES.getAsInt() };

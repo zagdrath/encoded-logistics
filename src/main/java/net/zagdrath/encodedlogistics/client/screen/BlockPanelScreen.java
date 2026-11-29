@@ -40,6 +40,7 @@ public class BlockPanelScreen extends AbstractContainerScreen<BlockPanelMenu> im
             case "trunk" -> new TrunkPortPanel(this);
             case "directory" -> new DirectoryPanel(this);
             case "optical_mux" -> new OpticalMuxPanel(this);
+            case "hd_access_point" -> new HdAccessPointPanel(this);
             default -> null;
         };
     }

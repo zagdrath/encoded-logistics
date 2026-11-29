@@ -28,6 +28,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.zagdrath.encodedlogistics.Config;
 import net.zagdrath.encodedlogistics.blockentity.CableBlockEntity;
+import net.zagdrath.encodedlogistics.blockentity.WirelessPortBlockEntity;
 import net.zagdrath.encodedlogistics.menu.PortMenu;
 import net.zagdrath.encodedlogistics.multiblock.ControllerStructures;
 import net.zagdrath.encodedlogistics.multiblock.NetworkIndex.NetworkRef;
@@ -39,10 +40,12 @@ import net.zagdrath.encodedlogistics.storage.ResourceType;
 import net.zagdrath.encodedlogistics.storage.StorageKey;
 
 // The Ingress Port (pulls items from the inventory it faces into the network) and Egress Port (pushes items from the
-// network into it). Once every OPERATION ticks it moves up to portRates[throughput modules] items, paying
+// network into it). Once every portOperationInterval ticks it moves up to portRates[throughput modules] items, paying
 // portEnergyPerItem FE each from the network. Ingress takes whatever passes its filter (empty: everything) and leaves
-// what the network can't store; egress sends only what passes its filter (empty: nothing), one candidate item per
-// operation in turn. Lit while it moved something in its last operation. Modules: one Filter Module (filter options),
+// what the network can't store; egress sends only what passes its filter (empty: nothing), going through the candidates
+// in turn (starting one further each operation) until its budget is spent. Lit while it moved something in its last
+// operation. A Wireless Port (this part in a WirelessPortBlockEntity) moves exactly as a cabled one, unless
+// wirelessPortPenalty has it use the wirelessPort* settings. Modules: one Filter Module (filter options),
 // up to three Throughput Modules, one Fuzzy Match Module (its filter's entries can match by tag or damage) and one
 // Redstone Control Module, which unlocks its redstone modes: work only while the block it's on is powered (high), only
 // while it isn't (low), or one operation each time it's powered (pulse). Without the module it ignores redstone.
@@ -53,7 +56,10 @@ import net.zagdrath.encodedlogistics.storage.StorageKey;
 // and Egress gives as much from the pool to it (never below the share machinePowerReserve keeps). Its filter takes
 // fluid and gas entries (Resource Entries) for those types; energy has none.
 public class PortPart extends CablePart {
-    public static final int OPERATION = 20, MODULE_SLOTS = 4;
+    public static final int MODULE_SLOTS = 4;
+    // How long egress keeps its sorted list of candidates (the stored keys that pass its filter) before listing storage
+    // again; a settings change (filter, modules, type) drops it at once.
+    private static final int CANDIDATE_TICKS = 20;
     public static final int REDSTONE_IGNORE = 0, REDSTONE_HIGH = 1, REDSTONE_LOW = 2, REDSTONE_PULSE = 3, REDSTONE_MODES = 4;
 
     private final PartFilter filter = new PartFilter();
@@ -66,6 +72,9 @@ public class PortPart extends CablePart {
     // Items moved in each of the last 60 seconds (by game second), for "Moved per minute".
     private final int[] movedLog = new int[60];
     private final long[] movedAt = new long[60];
+    // Egress: its candidates, as listed at candidatesAt (game time; not saved).
+    private @Nullable List<StorageKey> candidates;
+    private long candidatesAt;
 
     public PortPart(PartType type, CableBlockEntity host, Direction side) {
         super(type, host, side);
@@ -118,16 +127,29 @@ public class PortPart extends CablePart {
             next = ResourceType.values()[(next.ordinal() + 1) % ResourceType.values().length];
         } while (next == ResourceType.PRESSURIZED && !PressurizedSources.any() && next != resourceType);
         resourceType = next;
+        candidates = null;
         changed();
     }
 
     public void setResourceType(ResourceType type) {
         resourceType = type;
+        candidates = null;
         changed();
     }
 
     public int throughputModules() {
         return (int) Math.min(3, modules.stream().filter(stack -> stack.is(ModItems.THROUGHPUT_MODULE.get())).count());
+    }
+
+    // Whether the wirelessPort* settings apply: a Wireless Port's, and only with wirelessPortPenalty on.
+    private boolean penalised() {
+        return host instanceof WirelessPortBlockEntity && Config.WIRELESS_PORT_PENALTY.getAsBoolean();
+    }
+
+    // Ticks between operations (items, fluids and gases).
+    public int interval() {
+        int wireless = penalised() ? Config.WIRELESS_PORT_OPERATION_INTERVAL.getAsInt() : -1;
+        return Math.max(1, wireless > 0 ? wireless : Config.PORT_OPERATION_INTERVAL.getAsInt());
     }
 
     // Per operation: items, or mB of fluid or gas; FE a tick for energy.
@@ -137,11 +159,22 @@ public class PortPart extends CablePart {
             case FLUID, PRESSURIZED -> Config.PORT_FLUID_RATES.get();
             case ENERGY -> Config.PORT_ENERGY_RATES.get();
         };
+        if (penalised()) {
+            List<? extends Integer> wireless = switch (resourceType) {
+                case ITEM -> Config.WIRELESS_PORT_RATES.get();
+                case FLUID, PRESSURIZED -> Config.WIRELESS_PORT_FLUID_RATES.get();
+                case ENERGY -> Config.WIRELESS_PORT_ENERGY_RATES.get();
+            };
+            if (!wireless.isEmpty()) {
+                rates = wireless;
+            }
+        }
         int index = Math.min(throughputModules(), rates.size() - 1);
         return index < 0 ? 0 : rates.get(index);
     }
 
     public void settingsChanged() {
+        candidates = null;
         changed();
     }
 
@@ -168,7 +201,7 @@ public class PortPart extends CablePart {
             wasPowered = powered;
             if (mode == REDSTONE_HIGH && !powered || mode == REDSTONE_LOW && powered || mode == REDSTONE_PULSE && !rising) {
                 // Held off by redstone: idle (a pulse port just waits for the next pulse).
-                if (mode != REDSTONE_PULSE || ++timer >= OPERATION) {
+                if (mode != REDSTONE_PULSE || ++timer >= interval()) {
                     timer = 0;
                     setActive(false);
                 }
@@ -177,7 +210,7 @@ public class PortPart extends CablePart {
             pulse = mode == REDSTONE_PULSE;
         }
         // Energy moves every tick, the rest once an operation.
-        if (!pulse && resourceType != ResourceType.ENERGY && ++timer < OPERATION) {
+        if (!pulse && resourceType != ResourceType.ENERGY && ++timer < interval()) {
             return;
         }
         timer = 0;
@@ -190,7 +223,7 @@ public class PortPart extends CablePart {
             ResourceHandler<ItemResource> target = level.getCapability(Capabilities.Item.BLOCK, facing(), side.getOpposite());
             if (storage != null && target != null) {
                 int budget = (int) budget(level, rate(), Config.PORT_ENERGY_PER_ITEM.getAsDouble());
-                moved = ingress() ? pull(target, storage, budget) : push(target, storage, budget);
+                moved = ingress() ? pull(target, storage, budget) : push(level, target, storage, budget);
                 energyCredit -= moved * Config.PORT_ENERGY_PER_ITEM.getAsDouble();
             }
         } else if (resourceType == ResourceType.ENERGY) {
@@ -200,7 +233,7 @@ public class PortPart extends CablePart {
             if (storage != null && target != null) {
                 double cost = Config.PORT_ENERGY_PER_BUCKET.getAsDouble() / 1_000;
                 long budget = budget(level, rate(), cost);
-                moved = ingress() ? pull(target, storage, budget) : push(target, storage, budget);
+                moved = ingress() ? pull(target, storage, budget) : push(level, target, storage, budget);
                 energyCredit -= moved * cost;
             }
         }
@@ -332,34 +365,59 @@ public class PortPart extends CablePart {
         return budget - left;
     }
 
-    // Egress of a fluid or gas: from the network into the faced tanks, the next candidate (empty filter: nothing).
-    private long push(ResourceIO target, NetworkStorage storage, long budget) {
+    // Egress's candidates: the stored keys of its resource type that pass its filter, in a fixed order (fluids and gases
+    // by id, items by name), listed again once they're CANDIDATE_TICKS old.
+    private List<StorageKey> candidates(ServerLevel level, NetworkStorage storage) {
+        long now = level.getGameTime();
+        if (candidates != null && now >= candidatesAt && now - candidatesAt < CANDIDATE_TICKS) {
+            return candidates;
+        }
+        boolean options = hasFilterModule(), fuzzy = hasFuzzyModule();
+        List<StorageKey> found = new ArrayList<>();
+        for (StorageKey key : storage.list(resourceType).keySet()) {
+            if (filter.test(key.stack(), options, false, fuzzy)) {
+                found.add(key);
+            }
+        }
+        if (resourceType == ResourceType.ITEM) {
+            found.sort((a, b) -> a.stack().getItem().getDescriptionId().compareTo(b.stack().getItem().getDescriptionId()));
+        } else {
+            found.sort(Comparator.comparing(key -> key.id().toString()));
+        }
+        candidates = found;
+        candidatesAt = now;
+        return found;
+    }
+
+    // Egress of a fluid or gas: from the network into the faced tanks, through the candidates in turn until the budget
+    // is spent (empty filter: nothing).
+    private long push(ServerLevel level, ResourceIO target, NetworkStorage storage, long budget) {
         if (filter.isEmpty() || budget <= 0) {
             return 0;
         }
-        boolean options = hasFilterModule(), fuzzy = hasFuzzyModule();
-        Map<StorageKey, Long> stored = storage.list(resourceType);
-        List<StorageKey> candidates = new ArrayList<>();
-        for (StorageKey key : stored.keySet()) {
-            if (filter.test(key.stack(), options, false, fuzzy)) {
-                candidates.add(key);
-            }
-        }
-        candidates.sort(Comparator.comparing(key -> key.id().toString()));
-        for (int tried = 0; tried < candidates.size(); tried++) {
-            StorageKey key = candidates.get(Math.floorMod(roundRobin + tried, candidates.size()));
-            long room = target.insert(key, Math.min(budget, stored.getOrDefault(key, 0L)), true);
+        List<StorageKey> candidates = candidates(level, storage);
+        long left = budget;
+        int first = -1;
+        for (int tried = 0; tried < candidates.size() && left > 0; tried++) {
+            int index = Math.floorMod(roundRobin + tried, candidates.size());
+            StorageKey key = candidates.get(index);
+            long room = target.insert(key, left, true);
             long taken = room > 0 ? storage.extract(key, room, false) : 0;
             if (taken > 0) {
                 long inserted = target.insert(key, taken, false);
                 if (inserted < taken) {
                     storage.insert(key, taken - inserted, false);
                 }
-                roundRobin = Math.floorMod(roundRobin + tried + 1, candidates.size());
-                return inserted;
+                left -= inserted;
+                if (first < 0 && inserted > 0) {
+                    first = index;
+                }
             }
         }
-        return 0;
+        if (first >= 0) {
+            roundRobin = Math.floorMod(first + 1, candidates.size());
+        }
+        return budget - left;
     }
 
     // Ingress: from the faced inventory into the network.
@@ -394,23 +452,18 @@ public class PortPart extends CablePart {
         return budget - left;
     }
 
-    // Egress: from the network into the faced inventory, the next candidate item that moves.
-    private int push(ResourceHandler<ItemResource> target, NetworkStorage storage, int budget) {
+    // Egress: from the network into the faced inventory, through the candidate items in turn (whole stacks at a time)
+    // until the budget is spent.
+    private int push(ServerLevel level, ResourceHandler<ItemResource> target, NetworkStorage storage, int budget) {
         if (filter.isEmpty() || budget <= 0) {
             return 0;
         }
-        boolean options = hasFilterModule(), fuzzy = hasFuzzyModule();
-        List<StorageKey> candidates = new ArrayList<>();
-        Map<StorageKey, Long> stored = storage.list();
-        for (StorageKey key : stored.keySet()) {
-            if (filter.test(key.stack(), options, false, fuzzy)) {
-                candidates.add(key);
-            }
-        }
-        candidates.sort((a, b) -> a.stack().getItem().getDescriptionId().compareTo(b.stack().getItem().getDescriptionId()));
-        for (int tried = 0; tried < candidates.size(); tried++) {
-            StorageKey key = candidates.get(Math.floorMod(roundRobin + tried, candidates.size()));
-            int want = (int) Math.min(budget, stored.getOrDefault(key, 0L));
+        List<StorageKey> candidates = candidates(level, storage);
+        int left = budget, first = -1;
+        for (int tried = 0; tried < candidates.size() && left > 0; tried++) {
+            int index = Math.floorMod(roundRobin + tried, candidates.size());
+            StorageKey key = candidates.get(index);
+            int want = left;
             ItemResource resource = ItemResource.of(key.stack());
             int room;
             try (Transaction transaction = Transaction.openRoot()) {
@@ -426,11 +479,16 @@ public class PortPart extends CablePart {
                 if (inserted < taken) {
                     storage.insert(key, taken - inserted, false);
                 }
-                roundRobin = Math.floorMod(roundRobin + tried + 1, candidates.size());
-                return inserted;
+                left -= inserted;
+                if (first < 0 && inserted > 0) {
+                    first = index;
+                }
             }
         }
-        return 0;
+        if (first >= 0) {
+            roundRobin = Math.floorMod(first + 1, candidates.size());
+        }
+        return budget - left;
     }
 
     private static void giveBack(ResourceHandler<ItemResource> source, ItemResource resource, int amount) {

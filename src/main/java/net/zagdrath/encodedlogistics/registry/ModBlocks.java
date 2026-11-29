@@ -23,6 +23,7 @@ import net.zagdrath.encodedlogistics.block.DirectoryServerBlock;
 import net.zagdrath.encodedlogistics.block.ExchangeSwitchBlock;
 import net.zagdrath.encodedlogistics.EncodedLogistics;
 import net.zagdrath.encodedlogistics.block.AccessPointBlock;
+import net.zagdrath.encodedlogistics.block.HdAccessPointBlock;
 import net.zagdrath.encodedlogistics.block.CapacitorBankBlock;
 import net.zagdrath.encodedlogistics.block.CreativeCapacitorBankBlock;
 import net.zagdrath.encodedlogistics.block.ControlInterfaceBlock;
@@ -179,6 +180,10 @@ public final class ModBlocks {
     public static final DeferredBlock<AccessPointBlock> ACCESS_POINT = BLOCKS.registerBlock("access_point", AccessPointBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()
                     .lightLevel(AccessPointBlock::lightLevel));
+    // An Access Point with wirelessHdApClients slots, 1.25 blocks across.
+    public static final DeferredBlock<HdAccessPointBlock> HD_ACCESS_POINT = BLOCKS.registerBlock("hd_access_point", HdAccessPointBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(HdAccessPointBlock::lightLevel));
     public static final DeferredBlock<WirelessBridgeBlock> WIRELESS_BRIDGE = BLOCKS.registerBlock("wireless_bridge", WirelessBridgeBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()
                     .lightLevel(WirelessBridgeBlock::lightLevel));

@@ -70,6 +70,7 @@ import net.zagdrath.encodedlogistics.client.screen.DriveBayScreen;
 import net.zagdrath.encodedlogistics.client.screen.FabricationTerminalScreen;
 import net.zagdrath.encodedlogistics.client.screen.FabricatorScreen;
 import net.zagdrath.encodedlogistics.client.screen.GatewayScreen;
+import net.zagdrath.encodedlogistics.client.screen.HandheldFabricationTerminalScreen;
 import net.zagdrath.encodedlogistics.client.screen.HandheldTerminalScreen;
 import net.zagdrath.encodedlogistics.client.screen.InventoryTapScreen;
 import net.zagdrath.encodedlogistics.client.screen.LithographyPressScreen;
@@ -151,6 +152,7 @@ public class EncodedLogisticsClient {
         event.register(ModMenuTypes.NETWORK_BRIDGE.get(), NetworkBridgeScreen::new);
         event.register(ModMenuTypes.BLOCK_PANEL.get(), BlockPanelScreen::new);
         event.register(ModMenuTypes.HANDHELD_TERMINAL.get(), HandheldTerminalScreen::new);
+        event.register(ModMenuTypes.HANDHELD_FABRICATION_TERMINAL.get(), HandheldFabricationTerminalScreen::new);
         event.register(ModMenuTypes.POINT_TO_POINT_LINK.get(), PointToPointScreen::new);
         event.register(ModMenuTypes.COLLECTOR_PLANE.get(), CollectorPlaneScreen::new);
         event.register(ModMenuTypes.DEPLOYER_PLANE.get(), DeployerPlaneScreen::new);

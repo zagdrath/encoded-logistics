@@ -222,6 +222,18 @@
     "lines": [],
     "shift": null
   },
+  "encodedlogistics:raw_neodymium_block": {
+    "lines": [],
+    "shift": null
+  },
+  "encodedlogistics:raw_tantalum_block": {
+    "lines": [],
+    "shift": null
+  },
+  "encodedlogistics:raw_gallium_block": {
+    "lines": [],
+    "shift": null
+  },
   "encodedlogistics:processor_die": {
     "lines": [],
     "shift": null
@@ -315,6 +327,14 @@
       "Hold [Shift] for info"
     ],
     "shift": "A terminal that works in range of its network's Relay Antennas. Charges in FE chargers, or held against a Capacitor Bank."
+  },
+  "encodedlogistics:handheld_fabrication_terminal": {
+    "lines": [
+      "Use on a Relay Antenna or Network Controller to link",
+      "0 / 200,000 FE",
+      "Hold [Shift] for info"
+    ],
+    "shift": "A Handheld Terminal with a crafting grid fed from the network. The grid stays in the terminal between uses."
   },
   "encodedlogistics:relay_antenna": {
     "lines": [
@@ -430,6 +450,12 @@
       "Hold [Shift] for info"
     ],
     "shift": "The radio for its network's Wireless Controller. Mount it on a cable (or any network block); each one online lets the controller serve 8 Wireless Bridges and Ports."
+  },
+  "encodedlogistics:hd_access_point": {
+    "lines": [
+      "Hold [Shift] for info"
+    ],
+    "shift": "A bigger Access Point for busy areas: each one online lets its network's Wireless Controller serve 32 Wireless Bridges and Ports."
   },
   "encodedlogistics:wireless_bridge": {
     "lines": [

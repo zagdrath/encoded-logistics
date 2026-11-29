@@ -25,9 +25,35 @@ number and date. How to cut a release is in [docs/RELEASING.md](docs/RELEASING.m
 
 ### Added
 
+- **Handheld Fabrication Terminal:** a Handheld Terminal with the Fabrication Terminal's crafting grid. It links,
+  reaches (Relay Antennas or a Wireless Controller), charges and drains as the Handheld Terminal does; JEI's "+" and
+  Ctrl-click fill its grid, and the grid stays in the item between uses. Crafted from a Handheld Terminal, a Crafting
+  Table and a Memory Die.
+- **High-Density Access Point:** an Access Point stretched to 1.25 blocks across that gives its network's Wireless
+  Controller `wirelessHdApClients` (32) client slots instead of 8. Its ring shows idle (white), active (blue), linking
+  (yellow, blinking) and full (red). Use it to open its screen: the clients it carries (name, type, distance, status)
+  and its settings (rename it, with Build permission). Crafted from an Access Point, two Radio Modules, a Processor Die,
+  an Optical Transceiver and a Tantalum Capacitor. The plain Access Point is unchanged.
+- **Config:** `portOperationInterval` (storage); `wirelessHdApClients`, and `wirelessPortPenalty` with
+  `wirelessPortOperationInterval`, `wirelessPortRates`, `wirelessPortFluidRates` and `wirelessPortEnergyRates` (rack).
+  With `wirelessPortPenalty` off (the default) Wireless Ports always move exactly as fast as cabled ones.
 - **Craft amount shows whether it can be made:** under the buttons, a moment after the amount stops changing: "Can
   craft", "Can't craft: N missing", or why it can't start (no Scheduler, none with room).
 - **Back on the craft plan:** returns to the amount screen with the amount kept; Cancel still returns to the terminal.
+
+### Changed
+
+- **Ports are much faster**, to keep up with Arcforge's conduits. One operation every 5 ticks (was 20), and new
+  defaults with 0 / 1 / 2 / 3 Throughput Modules: items 16 / 64 / 128 / 256 per operation (64 to 1,024 a second; was 4
+  to 64), fluids and gases 4,000 / 16,000 / 32,000 / 64,000 mB per operation (16,000 to 256,000 mB a second), energy
+  4,096 / 16,384 / 65,536 / 262,144 FE/t. Energy cost per item and per bucket is unchanged.
+- **Egress Ports move several item types an operation:** they go through the matching types in turn, whole stacks at a
+  time, until the operation's budget is spent (they used to move one type per operation). The same for fluids and gases.
+
+### Upgrading
+
+- Existing worlds keep the port rates in their config file (`encodedlogistics-common.toml`, `[storage]`). To get the
+  new defaults, delete `portRates`, `portFluidRates` and `portEnergyRates` there (or the whole file) and restart.
 
 ### Fixed
 

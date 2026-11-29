@@ -17,6 +17,7 @@ import net.zagdrath.encodedlogistics.blockentity.DirectoryServerBlockEntity;
 import net.zagdrath.encodedlogistics.blockentity.ExchangeSwitchBlockEntity;
 import net.zagdrath.encodedlogistics.EncodedLogistics;
 import net.zagdrath.encodedlogistics.blockentity.AccessPointBlockEntity;
+import net.zagdrath.encodedlogistics.blockentity.HdAccessPointBlockEntity;
 import net.zagdrath.encodedlogistics.blockentity.CableBlockEntity;
 import net.zagdrath.encodedlogistics.blockentity.CapacitorBankBlockEntity;
 import net.zagdrath.encodedlogistics.blockentity.ControlInterfaceBlockEntity;
@@ -114,6 +115,8 @@ public final class ModBlockEntityTypes {
 
     public static final Supplier<BlockEntityType<AccessPointBlockEntity>> ACCESS_POINT = BLOCK_ENTITY_TYPES.register(
             "access_point", () -> new BlockEntityType<>(AccessPointBlockEntity::new, ModBlocks.ACCESS_POINT.get()));
+    public static final Supplier<BlockEntityType<HdAccessPointBlockEntity>> HD_ACCESS_POINT = BLOCK_ENTITY_TYPES.register(
+            "hd_access_point", () -> new BlockEntityType<>(HdAccessPointBlockEntity::new, ModBlocks.HD_ACCESS_POINT.get()));
 
     public static final Supplier<BlockEntityType<WirelessBridgeBlockEntity>> WIRELESS_BRIDGE = BLOCK_ENTITY_TYPES.register(
             "wireless_bridge", () -> new BlockEntityType<>(WirelessBridgeBlockEntity::new, ModBlocks.WIRELESS_BRIDGE.get()));

@@ -74,7 +74,7 @@ the block it faces. Each moves one kind of thing at a time, picked with the reso
 
 | Type | Ingress | Egress | Rate (0 to 3 Throughput Modules) | Cost |
 |---|---|---|---|---|
-| Items | Everything that passes the filter (an empty filter passes everything). What the network can't store stays put. | Only what passes the filter (an empty filter sends **nothing**), one item type per operation, in turn. | {{config storage.portRates default}} items per operation, one operation every second | {{config storage.portEnergyPerItem default}} FE per item |
+| Items | Everything that passes the filter (an empty filter passes everything). What the network can't store stays put. | Only what passes the filter (an empty filter sends **nothing**): the matching item types in turn, whole stacks at a time, until the operation's budget is spent (each operation starts one type further on). | {{config storage.portRates default}} items per operation, one operation every {{config storage.portOperationInterval default}} ticks | {{config storage.portEnergyPerItem default}} FE per item |
 | Fluids, and gases (Pressurized) | The same, from the faced block's tanks | The same, into its tanks | {{config storage.portFluidRates default}} mB per operation | {{config storage.portEnergyPerBucket default}} FE per 1,000 mB |
 | Energy | FE from the faced block into the network's pool | FE from the pool into the faced block | {{config storage.portEnergyRates default}} FE per tick | None |
 

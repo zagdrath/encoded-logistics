@@ -25,7 +25,7 @@ public class FabricationTerminalScreen extends AbstractTerminalScreen<Fabricatio
         this(menu, inventory, TerminalLayout.load(menu instanceof RackConsoleFabricationMenu ? "rack_console_fabrication" : LAYOUT));
     }
 
-    private FabricationTerminalScreen(FabricationTerminalMenu menu, Inventory inventory, TerminalLayout layout) {
+    protected FabricationTerminalScreen(FabricationTerminalMenu menu, Inventory inventory, TerminalLayout layout) {
         super(menu, inventory, Component.translatable(layout.titleKey), layout);
     }
 

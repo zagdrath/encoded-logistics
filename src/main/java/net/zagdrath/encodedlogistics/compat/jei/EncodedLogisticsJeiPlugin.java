@@ -29,6 +29,7 @@ import net.zagdrath.encodedlogistics.client.screen.RackScreen;
 import net.zagdrath.encodedlogistics.client.screen.SchematicEncoderScreen;
 import net.zagdrath.encodedlogistics.client.screen.ThresholdSensorScreen;
 import net.zagdrath.encodedlogistics.menu.FabricationTerminalMenu;
+import net.zagdrath.encodedlogistics.menu.HandheldFabricationTerminalMenu;
 import net.zagdrath.encodedlogistics.menu.RackConsoleFabricationMenu;
 import net.zagdrath.encodedlogistics.recipe.LithographyRecipes;
 import net.zagdrath.encodedlogistics.registry.ModItems;
@@ -67,6 +68,8 @@ public class EncodedLogisticsJeiPlugin implements IModPlugin {
                 RecipeTypes.CRAFTING);
         registration.addRecipeTransferHandler(new FabricationTransferHandler(RackConsoleFabricationMenu.class, ModMenuTypes.RACK_CONSOLE_FABRICATION),
                 RecipeTypes.CRAFTING);
+        registration.addRecipeTransferHandler(new FabricationTransferHandler(HandheldFabricationTerminalMenu.class,
+                ModMenuTypes.HANDHELD_FABRICATION_TERMINAL), RecipeTypes.CRAFTING);
         registration.addUniversalRecipeTransferHandler(new EncoderTransferHandler());
     }
 

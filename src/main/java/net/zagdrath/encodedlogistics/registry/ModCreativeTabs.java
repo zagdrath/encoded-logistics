@@ -40,7 +40,7 @@ public final class ModCreativeTabs {
                         ModItems.SEGMENT_ISOLATOR,
                         ModItems.LITHOGRAPHY_PRESS, ModItems.DRIVE_BAY, ModItems.FABRICATOR, ModItems.GATEWAY, ModItems.SCHEDULER_CORE,
                         ModItems.JOB_BUFFER, ModItems.THREAD_UNIT, ModItems.RELAY_ANTENNA, ModItems.NETWORK_BRIDGE, ModItems.EXCHANGE_SWITCH, ModItems.DIRECTORY_SERVER,
-                        ModItems.OPTICAL_MULTIPLEXER, ModItems.OPTICAL_AMPLIFIER, ModItems.ACCESS_POINT,
+                        ModItems.OPTICAL_MULTIPLEXER, ModItems.OPTICAL_AMPLIFIER, ModItems.ACCESS_POINT, ModItems.HD_ACCESS_POINT,
                         ModItems.WIRELESS_BRIDGE, ModItems.WIRELESS_INGRESS_PORT, ModItems.WIRELESS_EGRESS_PORT, ModItems.SMALL_WIRELESS_BRIDGE,
                         ModItems.DISPLAY_PANEL, ModItems.MIDRANGE_SYSTEM,
                         ModItems.EXPANSION_CABINET, ModItems.INTEGRATED_MIDRANGE, ModItems.KEYPUNCH, ModItems.CARD_READER, ModItems.LINE_PRINTER,
@@ -102,6 +102,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.tape(generation).get());
                 }
                 output.accept(ModItems.HANDHELD_TERMINAL.get());
+                output.accept(ModItems.HANDHELD_FABRICATION_TERMINAL.get());
                 output.accept(ModItems.LINK_CARD.get());
                 output.accept(ModItems.CROSS_CONNECT.get());
                 output.accept(ModItems.RACK_ELEVATION.get());

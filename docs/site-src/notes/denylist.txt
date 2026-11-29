@@ -6,7 +6,6 @@ Mainframe
 CPC Drawer
 NOC Video Wall
 Wireless Remote
-Handheld Fabrication Terminal
 CRTPLCCTG
 ladder logic
 ladder-logic

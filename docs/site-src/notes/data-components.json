@@ -12,6 +12,7 @@
   "encodedlogistics:link_address": "What a written {{item link_card}} holds: a Network Bridge, Point-to-Point Link, segment, network, Wireless Controller or optical device (multiplexer or Transport Shelf), with its position and dimension.",
   "encodedlogistics:handheld_network": "The network a {{item handheld_terminal}} is linked to.",
   "encodedlogistics:handheld_link_state": "Whether a {{item handheld_terminal}} is unlinked, linked, or out of range of its network, for its icon. Kept up to date while it's in an inventory.",
+  "encodedlogistics:handheld_grid": "The 3x3 crafting grid a {{item handheld_fabrication_terminal}} keeps between uses.",
   "encodedlogistics:wireless_link": "The Wireless Controller a {{item handheld_terminal}} was linked to, through which it works anywhere.",
   "encodedlogistics:energy": "The FE in a {{item handheld_terminal}}'s battery.",
   "encodedlogistics:resource_entry": "A {{item resource_entry}}'s fluid or gas and its amount (in mB, or the gas's own unit).",

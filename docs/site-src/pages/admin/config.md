@@ -43,7 +43,7 @@ How big a controller structure can be, how many lanes a network gets, and what i
 
 ### Storage {#storage}
 
-{{table config keys=storage.driveTypeLimit,storage.portRates,storage.portFluidRates,storage.portEnergyRates}}
+{{table config keys=storage.driveTypeLimit,storage.portOperationInterval,storage.portRates,storage.portFluidRates,storage.portEnergyRates}}
 
 See {{page storage/drives}} and {{page networks/cable-parts}}.
 

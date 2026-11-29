@@ -545,6 +545,48 @@
       "class": "BlockItem"
     },
     {
+      "id": "encodedlogistics:raw_neodymium_block",
+      "name": "Block of Raw Neodymium",
+      "translationKey": "block.encodedlogistics.raw_neodymium_block",
+      "maxStackSize": 64,
+      "rarity": "common",
+      "block": "encodedlogistics:raw_neodymium_block",
+      "tooltip": [],
+      "tags": [
+        "c:storage_blocks",
+        "c:storage_blocks/raw_neodymium"
+      ],
+      "class": "BlockItem"
+    },
+    {
+      "id": "encodedlogistics:raw_tantalum_block",
+      "name": "Block of Raw Tantalum",
+      "translationKey": "block.encodedlogistics.raw_tantalum_block",
+      "maxStackSize": 64,
+      "rarity": "common",
+      "block": "encodedlogistics:raw_tantalum_block",
+      "tooltip": [],
+      "tags": [
+        "c:storage_blocks",
+        "c:storage_blocks/raw_tantalum"
+      ],
+      "class": "BlockItem"
+    },
+    {
+      "id": "encodedlogistics:raw_gallium_block",
+      "name": "Block of Raw Gallium",
+      "translationKey": "block.encodedlogistics.raw_gallium_block",
+      "maxStackSize": 64,
+      "rarity": "common",
+      "block": "encodedlogistics:raw_gallium_block",
+      "tooltip": [],
+      "tags": [
+        "c:storage_blocks",
+        "c:storage_blocks/raw_gallium"
+      ],
+      "class": "BlockItem"
+    },
+    {
       "id": "encodedlogistics:processor_die",
       "name": "Processor Die",
       "translationKey": "item.encodedlogistics.processor_die",
@@ -710,6 +752,16 @@
       "tooltip": [],
       "tags": [],
       "class": "HandheldTerminalItem"
+    },
+    {
+      "id": "encodedlogistics:handheld_fabrication_terminal",
+      "name": "Handheld Fabrication Terminal",
+      "translationKey": "item.encodedlogistics.handheld_fabrication_terminal",
+      "maxStackSize": 1,
+      "rarity": "common",
+      "tooltip": [],
+      "tags": [],
+      "class": "HandheldFabricationTerminalItem"
     },
     {
       "id": "encodedlogistics:relay_antenna",
@@ -910,6 +962,17 @@
       "maxStackSize": 64,
       "rarity": "common",
       "block": "encodedlogistics:access_point",
+      "tooltip": [],
+      "tags": [],
+      "class": "BlockItem"
+    },
+    {
+      "id": "encodedlogistics:hd_access_point",
+      "name": "High-Density Access Point",
+      "translationKey": "block.encodedlogistics.hd_access_point",
+      "maxStackSize": 64,
+      "rarity": "common",
+      "block": "encodedlogistics:hd_access_point",
       "tooltip": [],
       "tags": [],
       "class": "BlockItem"
@@ -3108,6 +3171,69 @@
       "class": "Block"
     },
     {
+      "id": "encodedlogistics:raw_neodymium_block",
+      "name": "Block of Raw Neodymium",
+      "translationKey": "block.encodedlogistics.raw_neodymium_block",
+      "item": "encodedlogistics:raw_neodymium_block",
+      "hardness": 5.0,
+      "blastResistance": 6.0,
+      "requiresTool": true,
+      "lightEmission": 0,
+      "tags": [
+        "c:storage_blocks",
+        "c:storage_blocks/raw_neodymium",
+        "minecraft:incorrect_for_copper_tool",
+        "minecraft:incorrect_for_gold_tool",
+        "minecraft:incorrect_for_stone_tool",
+        "minecraft:incorrect_for_wooden_tool",
+        "minecraft:mineable/pickaxe",
+        "minecraft:needs_iron_tool"
+      ],
+      "class": "Block"
+    },
+    {
+      "id": "encodedlogistics:raw_tantalum_block",
+      "name": "Block of Raw Tantalum",
+      "translationKey": "block.encodedlogistics.raw_tantalum_block",
+      "item": "encodedlogistics:raw_tantalum_block",
+      "hardness": 5.0,
+      "blastResistance": 6.0,
+      "requiresTool": true,
+      "lightEmission": 0,
+      "tags": [
+        "c:storage_blocks",
+        "c:storage_blocks/raw_tantalum",
+        "minecraft:incorrect_for_copper_tool",
+        "minecraft:incorrect_for_gold_tool",
+        "minecraft:incorrect_for_stone_tool",
+        "minecraft:incorrect_for_wooden_tool",
+        "minecraft:mineable/pickaxe",
+        "minecraft:needs_iron_tool"
+      ],
+      "class": "Block"
+    },
+    {
+      "id": "encodedlogistics:raw_gallium_block",
+      "name": "Block of Raw Gallium",
+      "translationKey": "block.encodedlogistics.raw_gallium_block",
+      "item": "encodedlogistics:raw_gallium_block",
+      "hardness": 5.0,
+      "blastResistance": 6.0,
+      "requiresTool": true,
+      "lightEmission": 0,
+      "tags": [
+        "c:storage_blocks",
+        "c:storage_blocks/raw_gallium",
+        "minecraft:incorrect_for_copper_tool",
+        "minecraft:incorrect_for_gold_tool",
+        "minecraft:incorrect_for_stone_tool",
+        "minecraft:incorrect_for_wooden_tool",
+        "minecraft:mineable/pickaxe",
+        "minecraft:needs_iron_tool"
+      ],
+      "class": "Block"
+    },
+    {
       "id": "encodedlogistics:fabricator",
       "name": "Fabricator",
       "translationKey": "block.encodedlogistics.fabricator",
@@ -3417,6 +3543,20 @@
         "minecraft:mineable/pickaxe"
       ],
       "class": "AccessPointBlock"
+    },
+    {
+      "id": "encodedlogistics:hd_access_point",
+      "name": "High-Density Access Point",
+      "translationKey": "block.encodedlogistics.hd_access_point",
+      "item": "encodedlogistics:hd_access_point",
+      "hardness": 3.0,
+      "blastResistance": 6.0,
+      "requiresTool": true,
+      "lightEmission": 0,
+      "tags": [
+        "minecraft:mineable/pickaxe"
+      ],
+      "class": "HdAccessPointBlock"
     },
     {
       "id": "encodedlogistics:wireless_bridge",
@@ -5998,6 +6138,9 @@
       "encodedlogistics:tantalum_block": "Block of Tantalum",
       "encodedlogistics:gallium_block": "Block of Gallium",
       "encodedlogistics:ferrite_block": "Block of Ferrite",
+      "encodedlogistics:raw_neodymium_block": "Block of Raw Neodymium",
+      "encodedlogistics:raw_tantalum_block": "Block of Raw Tantalum",
+      "encodedlogistics:raw_gallium_block": "Block of Raw Gallium",
       "encodedlogistics:processor_die": "Processor Die",
       "encodedlogistics:processor_photomask": "Processor Photomask",
       "encodedlogistics:heatsink": "Heatsink",
@@ -6014,6 +6157,7 @@
       "encodedlogistics:cross_connect": "Cross-Connect",
       "encodedlogistics:rack_elevation": "Rack Elevation",
       "encodedlogistics:handheld_terminal": "Handheld Terminal",
+      "encodedlogistics:handheld_fabrication_terminal": "Handheld Fabrication Terminal",
       "encodedlogistics:relay_antenna": "Relay Antenna",
       "encodedlogistics:exchange_switch": "Exchange Switch",
       "encodedlogistics:directory_server": "Directory Server",
@@ -6033,6 +6177,7 @@
       "encodedlogistics:diskette_8in": "8\" Diskette",
       "encodedlogistics:diskette_magazine": "Diskette Magazine",
       "encodedlogistics:access_point": "Access Point",
+      "encodedlogistics:hd_access_point": "High-Density Access Point",
       "encodedlogistics:wireless_bridge": "Wireless Bridge",
       "encodedlogistics:wireless_ingress_port": "Wireless Ingress Port",
       "encodedlogistics:wireless_egress_port": "Wireless Egress Port",
@@ -7502,6 +7647,9 @@
       "encodedlogistics:tantalum_block": "Block of Tantalum",
       "encodedlogistics:gallium_block": "Block of Gallium",
       "encodedlogistics:ferrite_block": "Block of Ferrite",
+      "encodedlogistics:raw_neodymium_block": "Block of Raw Neodymium",
+      "encodedlogistics:raw_tantalum_block": "Block of Raw Tantalum",
+      "encodedlogistics:raw_gallium_block": "Block of Raw Gallium",
       "encodedlogistics:fabricator": "Fabricator",
       "encodedlogistics:gateway": "Gateway",
       "encodedlogistics:scheduler_core": "Scheduler Core",
@@ -7524,6 +7672,7 @@
       "encodedlogistics:disk_drive": "Disk Drive",
       "encodedlogistics:tape_drive": "Tape Drive",
       "encodedlogistics:access_point": "Access Point",
+      "encodedlogistics:hd_access_point": "High-Density Access Point",
       "encodedlogistics:wireless_bridge": "Wireless Bridge",
       "encodedlogistics:wireless_ingress_port": "Wireless Ingress Port",
       "encodedlogistics:wireless_egress_port": "Wireless Egress Port",
@@ -7674,6 +7823,9 @@
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
       "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block",
       "minecraft:bone_block",
       "minecraft:coal_block",
       "minecraft:copper_block",
@@ -7700,6 +7852,15 @@
     ],
     "c:storage_blocks/neodymium": [
       "encodedlogistics:neodymium_block"
+    ],
+    "c:storage_blocks/raw_gallium": [
+      "encodedlogistics:raw_gallium_block"
+    ],
+    "c:storage_blocks/raw_neodymium": [
+      "encodedlogistics:raw_neodymium_block"
+    ],
+    "c:storage_blocks/raw_tantalum": [
+      "encodedlogistics:raw_tantalum_block"
     ],
     "c:storage_blocks/tantalum": [
       "encodedlogistics:tantalum_block"
@@ -7941,6 +8102,9 @@
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
       "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block",
       "minecraft:bone_block",
       "minecraft:coal_block",
       "minecraft:copper_block",
@@ -7967,6 +8131,15 @@
     ],
     "c:storage_blocks/neodymium": [
       "encodedlogistics:neodymium_block"
+    ],
+    "c:storage_blocks/raw_gallium": [
+      "encodedlogistics:raw_gallium_block"
+    ],
+    "c:storage_blocks/raw_neodymium": [
+      "encodedlogistics:raw_neodymium_block"
+    ],
+    "c:storage_blocks/raw_tantalum": [
+      "encodedlogistics:raw_tantalum_block"
     ],
     "c:storage_blocks/tantalum": [
       "encodedlogistics:tantalum_block"
@@ -8012,7 +8185,10 @@
       "encodedlogistics:neodymium_block",
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
-      "encodedlogistics:ferrite_block"
+      "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block"
     ],
     "minecraft:incorrect_for_gold_tool": [
       "minecraft:obsidian",
@@ -8041,6 +8217,9 @@
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
       "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block",
       "minecraft:iron_block",
       "minecraft:raw_iron_block",
       "minecraft:iron_ore",
@@ -8159,7 +8338,10 @@
       "encodedlogistics:neodymium_block",
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
-      "encodedlogistics:ferrite_block"
+      "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block"
     ],
     "minecraft:incorrect_for_wooden_tool": [
       "minecraft:obsidian",
@@ -8188,6 +8370,9 @@
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
       "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block",
       "minecraft:iron_block",
       "minecraft:raw_iron_block",
       "minecraft:iron_ore",
@@ -9155,6 +9340,7 @@
       "encodedlogistics:control_interface",
       "encodedlogistics:plc",
       "encodedlogistics:access_point",
+      "encodedlogistics:hd_access_point",
       "encodedlogistics:wireless_bridge",
       "encodedlogistics:wireless_ingress_port",
       "encodedlogistics:wireless_egress_port",
@@ -9193,7 +9379,10 @@
       "encodedlogistics:neodymium_block",
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
-      "encodedlogistics:ferrite_block"
+      "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block"
     ],
     "minecraft:needs_iron_tool": [
       "minecraft:diamond_block",
@@ -9216,7 +9405,10 @@
       "encodedlogistics:neodymium_block",
       "encodedlogistics:tantalum_block",
       "encodedlogistics:gallium_block",
-      "encodedlogistics:ferrite_block"
+      "encodedlogistics:ferrite_block",
+      "encodedlogistics:raw_neodymium_block",
+      "encodedlogistics:raw_tantalum_block",
+      "encodedlogistics:raw_gallium_block"
     ]
   },
   "creativeTabs": [
@@ -9244,6 +9436,7 @@
         "encodedlogistics:optical_multiplexer",
         "encodedlogistics:optical_amplifier",
         "encodedlogistics:access_point",
+        "encodedlogistics:hd_access_point",
         "encodedlogistics:wireless_bridge",
         "encodedlogistics:wireless_ingress_port",
         "encodedlogistics:wireless_egress_port",
@@ -9414,6 +9607,7 @@
         "encodedlogistics:lto_tape_9",
         "encodedlogistics:lto_tape_10",
         "encodedlogistics:handheld_terminal",
+        "encodedlogistics:handheld_fabrication_terminal",
         "encodedlogistics:link_card",
         "encodedlogistics:cross_connect",
         "encodedlogistics:rack_elevation",
@@ -9451,14 +9645,17 @@
         "encodedlogistics:deepslate_tantalum_ore",
         "encodedlogistics:deepslate_gallium_ore",
         "encodedlogistics:raw_neodymium",
+        "encodedlogistics:raw_neodymium_block",
         "encodedlogistics:neodymium_dust",
         "encodedlogistics:neodymium_ingot",
         "encodedlogistics:neodymium_block",
         "encodedlogistics:raw_tantalum",
+        "encodedlogistics:raw_tantalum_block",
         "encodedlogistics:tantalum_dust",
         "encodedlogistics:tantalum_ingot",
         "encodedlogistics:tantalum_block",
         "encodedlogistics:raw_gallium",
+        "encodedlogistics:raw_gallium_block",
         "encodedlogistics:gallium_dust",
         "encodedlogistics:gallium_ingot",
         "encodedlogistics:gallium_block",
@@ -9674,6 +9871,13 @@
       "deviceType": "AP"
     },
     {
+      "id": "encodedlogistics:hd_access_point",
+      "blocks": [
+        "encodedlogistics:hd_access_point"
+      ],
+      "deviceType": "AP"
+    },
+    {
       "id": "encodedlogistics:wireless_bridge",
       "blocks": [
         "encodedlogistics:wireless_bridge"
@@ -9797,6 +10001,7 @@
     "encodedlogistics:fabrication_terminal",
     "encodedlogistics:fabricator",
     "encodedlogistics:gateway",
+    "encodedlogistics:handheld_fabrication_terminal",
     "encodedlogistics:handheld_terminal",
     "encodedlogistics:inventory_tap",
     "encodedlogistics:keypunch",
@@ -10173,6 +10378,10 @@
     },
     {
       "id": "encodedlogistics:wireless_link",
+      "persistent": true
+    },
+    {
+      "id": "encodedlogistics:handheld_grid",
       "persistent": true
     },
     {

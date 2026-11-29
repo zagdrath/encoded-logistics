@@ -1234,6 +1234,24 @@
       ],
       "random_sequence": "encodedlogistics:blocks/green_network_cable"
     },
+    "encodedlogistics:hd_access_point": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "encodedlogistics:hd_access_point"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "encodedlogistics:blocks/hd_access_point"
+    },
     "encodedlogistics:integrated_midrange": {
       "type": "minecraft:block",
       "pools": [
@@ -1917,6 +1935,60 @@
         }
       ],
       "random_sequence": "encodedlogistics:blocks/purple_network_cable"
+    },
+    "encodedlogistics:raw_gallium_block": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "encodedlogistics:raw_gallium_block"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "encodedlogistics:blocks/raw_gallium_block"
+    },
+    "encodedlogistics:raw_neodymium_block": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "encodedlogistics:raw_neodymium_block"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "encodedlogistics:blocks/raw_neodymium_block"
+    },
+    "encodedlogistics:raw_tantalum_block": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "encodedlogistics:raw_tantalum_block"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "encodedlogistics:blocks/raw_tantalum_block"
     },
     "encodedlogistics:red_dense_network_cable": {
       "type": "minecraft:block",

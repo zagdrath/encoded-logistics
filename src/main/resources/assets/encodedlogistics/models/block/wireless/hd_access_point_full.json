@@ -1,0 +1,39 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "ring": "encodedlogistics:block/wireless/hd_ap_ring_full",
+  "particle": "encodedlogistics:block/wireless/hd_ap_ring_full"
+ },
+ "elements": [
+  {
+   "name": "ring",
+   "from": [
+    0,
+    3.01,
+    4
+   ],
+   "to": [
+    16,
+    3.01,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#ring",
+     "uv": [
+      1.0,
+      1.0,
+      9.0,
+      5.0
+     ]
+    }
+   },
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   }
+  }
+ ]
+}

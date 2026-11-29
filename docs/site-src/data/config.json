@@ -338,16 +338,27 @@
               "restart": "NONE"
             },
             {
+              "key": "portOperationInterval",
+              "path": "storage.portOperationInterval",
+              "type": "int",
+              "default": 5,
+              "min": 1,
+              "max": 200,
+              "comment": "Ticks between an Ingress or Egress Port's operations (items, fluids and gases; energy moves every tick).\n Default: 5\n Range: 1 ~ 200",
+              "label": "Port Operation Interval",
+              "restart": "NONE"
+            },
+            {
               "key": "portRates",
               "path": "storage.portRates",
               "type": "list",
               "default": [
-                4,
                 16,
-                32,
-                64
+                64,
+                128,
+                256
               ],
-              "comment": "Items an Ingress or Egress Port moves per operation (one every 20 ticks), with 0, 1, 2 and 3 Throughput Modules.",
+              "comment": "Items an Ingress or Egress Port moves per operation (one every portOperationInterval ticks), with 0, 1, 2 and 3 Throughput Modules.",
               "label": "Port Rates",
               "restart": "NONE"
             },
@@ -367,12 +378,12 @@
               "path": "storage.portFluidRates",
               "type": "list",
               "default": [
-                1000,
                 4000,
-                8000,
-                16000
+                16000,
+                32000,
+                64000
               ],
-              "comment": "mB of fluid or gas an Ingress or Egress Port moves per operation (one every 20 ticks), with 0, 1, 2 and 3 Throughput Modules.",
+              "comment": "mB of fluid or gas an Ingress or Egress Port moves per operation (one every portOperationInterval ticks), with 0, 1, 2 and 3 Throughput Modules.",
               "label": null,
               "restart": "NONE"
             },
@@ -392,10 +403,10 @@
               "path": "storage.portEnergyRates",
               "type": "list",
               "default": [
-                1024,
                 4096,
                 16384,
-                65536
+                65536,
+                262144
               ],
               "comment": "FE per tick an Ingress or Egress Port in Energy mode moves, with 0, 1, 2 and 3 Throughput Modules.",
               "label": null,
@@ -1392,6 +1403,17 @@
               "restart": "NONE"
             },
             {
+              "key": "wirelessHdApClients",
+              "path": "rack.wirelessHdApClients",
+              "type": "int",
+              "default": 32,
+              "min": 1,
+              "max": 256,
+              "comment": "Wireless Bridges and Wireless Ports each online High-Density Access Point lets a network's Wireless Controller serve.\n Default: 32\n Range: 1 ~ 256",
+              "label": "High-Density AP Clients",
+              "restart": "NONE"
+            },
+            {
               "key": "wirelessBridgeLanes",
               "path": "rack.wirelessBridgeLanes",
               "type": "int",
@@ -1411,6 +1433,53 @@
               "max": 100.0,
               "comment": "Wireless Bridges and Wireless Ports drain this many times their cabled equivalent's (Network Bridge, Ingress / Egress Port).\n Default: 2.0\n Range: 0.0 ~ 100.0",
               "label": null,
+              "restart": "NONE"
+            },
+            {
+              "key": "wirelessPortPenalty",
+              "path": "rack.wirelessPortPenalty",
+              "type": "boolean",
+              "default": false,
+              "comment": "Whether Wireless Ports use the wirelessPort* settings below instead of the cabled ports' (portOperationInterval, portRates...).\nOff (the default), a Wireless Port always moves exactly as fast as a cabled one.",
+              "label": "Wireless Port Penalty",
+              "restart": "NONE"
+            },
+            {
+              "key": "wirelessPortOperationInterval",
+              "path": "rack.wirelessPortOperationInterval",
+              "type": "int",
+              "default": -1,
+              "min": -1,
+              "max": 200,
+              "comment": "With wirelessPortPenalty: ticks between a Wireless Port's operations; -1 follows portOperationInterval.\n Default: -1\n Range: -1 ~ 200",
+              "label": "Wireless Port Operation Interval",
+              "restart": "NONE"
+            },
+            {
+              "key": "wirelessPortRates",
+              "path": "rack.wirelessPortRates",
+              "type": "list",
+              "default": [],
+              "comment": "With wirelessPortPenalty: items a Wireless Port moves per operation, with 0-3 Throughput Modules; empty follows portRates.",
+              "label": "Wireless Port Rates",
+              "restart": "NONE"
+            },
+            {
+              "key": "wirelessPortFluidRates",
+              "path": "rack.wirelessPortFluidRates",
+              "type": "list",
+              "default": [],
+              "comment": "With wirelessPortPenalty: mB a Wireless Port moves per operation, with 0-3 Throughput Modules; empty follows portFluidRates.",
+              "label": "Wireless Port Fluid Rates",
+              "restart": "NONE"
+            },
+            {
+              "key": "wirelessPortEnergyRates",
+              "path": "rack.wirelessPortEnergyRates",
+              "type": "list",
+              "default": [],
+              "comment": "With wirelessPortPenalty: FE per tick a Wireless Port moves, with 0-3 Throughput Modules; empty follows portEnergyRates.",
+              "label": "Wireless Port Energy Rates",
               "restart": "NONE"
             },
             {

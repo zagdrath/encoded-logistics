@@ -207,7 +207,7 @@ Each was checked against the code. The review notes give the file or the grep th
 - The Cable Certifier tool (`docs/optical/HANDOFF.txt`): no item, class, lang key or recipe.
 - Access Points connecting on their full sides and bottom, and an Access Point fault state: they connect only on the
   side they're mounted on, and show only off, linking or online.
-- Wireless Remote and Handheld Fabrication Terminal: dropped, not registered.
+- Wireless Remote: dropped, not registered. (The Handheld Fabrication Terminal was added later.)
 - A Trunk Port's lanes being shared out among its segments: `rack.trunkPortLanes` is shown in its panel only.
 - Lit cable strands showing lane use.
 - Ad-hoc (controller-less) networks: the solver and `lanes.adHocMaxDevices` exist, but nothing discovers a network

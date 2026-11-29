@@ -420,6 +420,14 @@
     },
     {
       "kind": "block",
+      "item": "encodedlogistics:hd_access_point",
+      "type": "AP",
+      "prefix": "AP",
+      "example": "AP01",
+      "source": "encodedlogistics:hd_access_point"
+    },
+    {
+      "kind": "block",
       "item": "encodedlogistics:wireless_bridge",
       "type": "WBRIDGE",
       "prefix": "WBRIDGE",

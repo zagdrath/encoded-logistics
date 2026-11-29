@@ -171,6 +171,9 @@ public final class EncodedLogisticsGameTests {
         TESTS.put("wireless_port_capacity_fault", WirelessGameTests::portCapacityAndFault);
         TESTS.put("wireless_bridge_segment", WirelessGameTests::bridgeSegment);
         TESTS.put("wireless_survives_reload", WirelessGameTests::survivesReload);
+        TESTS.put("wireless_port_matches_wired", WirelessGameTests::portMatchesWired);
+        TESTS.put("wireless_hd_ap_thirty_two_clients", WirelessGameTests::hdApThirtyTwoClients);
+        TESTS.put("wireless_hd_ap_client_33_refused", WirelessGameTests::hdApClient33Refused);
         TESTS.put("midrange_footprints", MidrangeGameTests::footprints);
         TESTS.put("midrange_expansion_cabinet", MidrangeGameTests::expansionCabinet);
         TESTS.put("midrange_integrated_zones", MidrangeGameTests::integratedZones);

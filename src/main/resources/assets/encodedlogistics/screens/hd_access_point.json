@@ -1,0 +1,103 @@
+{
+ "includes": [
+  "common/palette.json"
+ ],
+ "top": {
+  "texture": "gui/rack/wireless_controller.png",
+  "width": 176,
+  "height": 168
+ },
+ "text": {
+  "title": {
+   "key": "gui.encodedlogistics.hd_access_point.title_named",
+   "left": 8,
+   "top": 5,
+   "color": "TEXT"
+  }
+ },
+ "widgets": {
+  "tabs": {
+   "left": 8,
+   "top": 17,
+   "step": 53,
+   "width": 52,
+   "sprites": [
+    "rack/switch/tab_active",
+    "rack/switch/tab_inactive"
+   ],
+   "labels": [
+    "gui.encodedlogistics.hd_access_point.tab.clients",
+    "gui.encodedlogistics.hd_access_point.tab.settings"
+   ]
+  },
+  "clients": {
+   "left": 10,
+   "top": 31,
+   "rows": 8,
+   "row_height": 14,
+   "scroll": "wheel",
+   "dot": {
+    "left": 2,
+    "top": 4,
+    "sprites": [
+     "hud/dot_online",
+     "hud/dot_offline"
+    ]
+   },
+   "name": {
+    "left": 20,
+    "width": 43,
+    "top": 3,
+    "color": "TEXT",
+    "dimmed": "TEXT_DISABLED"
+   },
+   "type": {
+    "left": 65,
+    "top": 3,
+    "color": "TEXT_MUTED"
+   },
+   "distance": {
+    "right": 128,
+    "top": 3,
+    "color": "TEXT_MUTED"
+   },
+   "status": {
+    "right": 152,
+    "top": 3,
+    "colors": {
+     "ok": "ACCENT",
+     "wait": "WARNING"
+    }
+   }
+  },
+  "summary": {
+   "left": 12,
+   "top": 148,
+   "color": "TEXT",
+   "controller": {
+    "right": 152,
+    "color": "TEXT_MUTED"
+   }
+  },
+  "settings": {
+   "label_left": 12,
+   "top": 34,
+   "row_height": 14,
+   "value_right": 152,
+   "rows": [
+    "name",
+    "controller",
+    "uplink",
+    "clients",
+    "status"
+   ],
+   "name_box": {
+    "left": 86,
+    "top": 32,
+    "width": 66,
+    "height": 12,
+    "max_length": 10
+   }
+  }
+ }
+}

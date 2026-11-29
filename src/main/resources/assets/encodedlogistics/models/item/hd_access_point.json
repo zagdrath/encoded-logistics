@@ -1,0 +1,477 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "access_point_casing": "encodedlogistics:block/wireless/casing",
+  "access_point_puck": "encodedlogistics:block/wireless/puck_top",
+  "access_point_puckside": "encodedlogistics:block/wireless/puck_side",
+  "particle": "encodedlogistics:block/wireless/puck_top"
+ },
+ "elements": [
+  {
+   "name": "plate",
+   "from": [
+    5.0,
+    6.5,
+    5.0
+   ],
+   "to": [
+    11.0,
+    7.5,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      0,
+      11,
+      1
+     ],
+     "texture": "#access_point_casing"
+    },
+    "south": {
+     "uv": [
+      5,
+      0,
+      11,
+      1
+     ],
+     "texture": "#access_point_casing"
+    },
+    "east": {
+     "uv": [
+      5,
+      0,
+      11,
+      1
+     ],
+     "texture": "#access_point_casing"
+    },
+    "west": {
+     "uv": [
+      5,
+      0,
+      11,
+      1
+     ],
+     "texture": "#access_point_casing"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#access_point_casing"
+    },
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#access_point_casing"
+    }
+   }
+  },
+  {
+   "name": "disc_a",
+   "from": [
+    2.0,
+    7.5,
+    5.0
+   ],
+   "to": [
+    14.0,
+    9.5,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      14,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "south": {
+     "uv": [
+      2,
+      0,
+      14,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "east": {
+     "uv": [
+      5,
+      0,
+      11,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "west": {
+     "uv": [
+      5,
+      0,
+      11,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "up": {
+     "uv": [
+      2,
+      5,
+      14,
+      11
+     ],
+     "texture": "#access_point_puck"
+    },
+    "down": {
+     "uv": [
+      2,
+      5,
+      14,
+      11
+     ],
+     "texture": "#access_point_casing"
+    }
+   }
+  },
+  {
+   "name": "disc_b",
+   "from": [
+    3.0,
+    7.5,
+    4.0
+   ],
+   "to": [
+    13.0,
+    9.5,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "south": {
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "east": {
+     "uv": [
+      4,
+      0,
+      12,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      12,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "up": {
+     "uv": [
+      3,
+      4,
+      13,
+      12
+     ],
+     "texture": "#access_point_puck"
+    },
+    "down": {
+     "uv": [
+      3,
+      4,
+      13,
+      12
+     ],
+     "texture": "#access_point_casing"
+    }
+   }
+  },
+  {
+   "name": "disc_c",
+   "from": [
+    4.0,
+    7.5,
+    3.0
+   ],
+   "to": [
+    12.0,
+    9.5,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      12,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "east": {
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "west": {
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "up": {
+     "uv": [
+      4,
+      3,
+      12,
+      13
+     ],
+     "texture": "#access_point_puck"
+    },
+    "down": {
+     "uv": [
+      4,
+      3,
+      12,
+      13
+     ],
+     "texture": "#access_point_casing"
+    }
+   }
+  },
+  {
+   "name": "disc_d",
+   "from": [
+    5.0,
+    7.5,
+    2.0
+   ],
+   "to": [
+    11.0,
+    9.5,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      0,
+      11,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "south": {
+     "uv": [
+      5,
+      0,
+      11,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "east": {
+     "uv": [
+      2,
+      0,
+      14,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "west": {
+     "uv": [
+      2,
+      0,
+      14,
+      2
+     ],
+     "texture": "#access_point_puckside"
+    },
+    "up": {
+     "uv": [
+      5,
+      2,
+      11,
+      14
+     ],
+     "texture": "#access_point_puck"
+    },
+    "down": {
+     "uv": [
+      5,
+      2,
+      11,
+      14
+     ],
+     "texture": "#access_point_casing"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.833,
+    0.833,
+    0.833
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3332,
+    0.3332,
+    0.3332
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.6664,
+    0.6664,
+    0.6664
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3328,
+    1.3328,
+    1.3328
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.49979999999999997,
+    0.49979999999999997,
+    0.49979999999999997
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.53312,
+    0.53312,
+    0.53312
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.53312,
+    0.53312,
+    0.53312
+   ]
+  }
+ }
+}

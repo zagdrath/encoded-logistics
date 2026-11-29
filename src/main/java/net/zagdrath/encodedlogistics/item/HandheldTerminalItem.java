@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import org.jspecify.annotations.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -232,8 +233,14 @@ public class HandheldTerminalItem extends Item {
             return InteractionResult.FAIL;
         }
         int slot = hand == InteractionHand.OFF_HAND ? HandheldTerminalMenu.OFFHAND_SLOT : player.getInventory().getSelectedSlot();
-        HandheldTerminalMenu.open(serverPlayer, slot, relay != null ? relay.getBlockPos() : controller.rack().getBlockPos());
+        open(serverPlayer, slot, relay != null ? relay.getBlockPos() : controller.rack().getBlockPos());
         return InteractionResult.SUCCESS;
+    }
+
+    // Opens its screen, held in that inventory slot, reaching the network through the device at pos (an antenna, or the
+    // Wireless Controller's rack).
+    protected void open(ServerPlayer player, int slot, BlockPos pos) {
+        HandheldTerminalMenu.open(player, slot, pos);
     }
 
     // Keeps the icon's link state current while it's carried.

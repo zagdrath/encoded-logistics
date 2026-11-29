@@ -1,0 +1,308 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "up"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "state": "active"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_active"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "state": "idle"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_idle"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "state": "linking"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_linking"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "state": "full"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_full"
+   }
+  },
+  {
+   "when": {
+    "facing": "down"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "state": "active"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_active",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "state": "idle"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_idle",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "state": "linking"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_linking",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "state": "full"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_full",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "state": "active"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_active",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "state": "idle"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_idle",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "state": "linking"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_linking",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "state": "full"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_full",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "state": "active"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_active",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "state": "idle"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_idle",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "state": "linking"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_linking",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "state": "full"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_full",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "state": "active"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_active",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "state": "idle"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_idle",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "state": "linking"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_linking",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "state": "full"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_full",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "state": "active"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_active",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "state": "idle"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_idle",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "state": "linking"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_linking",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "state": "full"
+   },
+   "apply": {
+    "model": "encodedlogistics:block/wireless/hd_access_point_full",
+    "x": 90,
+    "y": 90
+   }
+  }
+ ]
+}

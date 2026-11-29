@@ -17,19 +17,36 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 // models: the Access Point (a disc mounted on what's below it) is modelled facing up (x 90 / 180 for the sides and down), the Wireless Ports facing north.
 public final class WirelessShapes {
     public static final Map<Direction, VoxelShape> ACCESS_POINT = new EnumMap<>(Direction.class), PORT = new EnumMap<>(Direction.class);
+    // The High-Density Access Point: its outline (overhanging its block by 2 px each side across) and its collision
+    // (the same boxes cut to the block).
+    public static final Map<Direction, VoxelShape> HD_ACCESS_POINT = new EnumMap<>(Direction.class),
+            HD_ACCESS_POINT_COLLISION = new EnumMap<>(Direction.class);
     public static final VoxelShape BRIDGE = Shapes.or(Block.box(0, 0, 0, 16, 10, 16), Block.box(7, 10, 7, 9, 15, 9), Block.box(6.5, 15, 6.5, 9.5, 16, 9.5));
 
     // The disc (12 across, 2 thick) on its plate against the block it's mounted on.
     private static final double[][] AP_UP = { { 5, 0, 5, 11, 1, 11 }, { 2, 1, 5, 14, 3, 11 }, { 3, 1, 4, 13, 3, 12 }, { 4, 1, 3, 12, 3, 13 },
             { 5, 1, 2, 11, 3, 14 } };
     private static final double[][] PORT_NORTH = { { 3, 3, 0, 13, 13, 4 } };
+    // The Access Point's plate and a rounded body 20 px across and 12 deep.
+    private static final double[][] HD_AP_UP = { { 5, 0, 5, 11, 1, 11 }, { -2, 1, 5, 18, 3, 11 }, { -1, 1, 4, 17, 3, 12 }, { 0, 1, 3, 16, 3, 13 },
+            { 1, 1, 2, 15, 3, 14 } };
 
     static {
         for (Direction facing : Direction.values()) {
-            VoxelShape ap = Shapes.empty(), port = Shapes.empty();
+            VoxelShape ap = Shapes.empty(), port = Shapes.empty(), hd = Shapes.empty(), hdCollision = Shapes.empty();
             for (double[] box : AP_UP) {
                 ap = Shapes.or(ap, fromUp(box, facing));
             }
+            for (double[] box : HD_AP_UP) {
+                hd = Shapes.or(hd, fromUp(box, facing));
+                double[] inside = box.clone();
+                for (int i = 0; i < 6; i++) {
+                    inside[i] = Math.clamp(inside[i], 0, 16);
+                }
+                hdCollision = Shapes.or(hdCollision, fromUp(inside, facing));
+            }
+            HD_ACCESS_POINT.put(facing, hd);
+            HD_ACCESS_POINT_COLLISION.put(facing, hdCollision);
             for (double[] box : PORT_NORTH) {
                 port = Shapes.or(port, fromNorth(box, facing));
             }

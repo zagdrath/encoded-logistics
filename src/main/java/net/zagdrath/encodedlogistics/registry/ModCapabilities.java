@@ -54,9 +54,10 @@ public final class ModCapabilities {
             BlockPos master = RackGeometry.masterPos(pos, state.getValue(ServerRackBlock.FACING), index);
             return level.getBlockEntity(master) instanceof RackBlockEntity rack ? rack.energyHandler(index, side) : null;
         }, ModBlocks.SERVER_RACK.get());
-        // The Handheld Terminal's battery charges in any FE charger.
+        // The Handheld Terminals' batteries charge in any FE charger.
         event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new ItemAccessEnergyHandler(access, ModDataComponents.ENERGY.get(),
-                Config.HANDHELD_CAPACITY.getAsInt(), Config.HANDHELD_CHARGE_RATE.getAsInt(), 0), ModItems.HANDHELD_TERMINAL.get());
+                Config.HANDHELD_CAPACITY.getAsInt(), Config.HANDHELD_CHARGE_RATE.getAsInt(), 0), ModItems.HANDHELD_TERMINAL.get(),
+                ModItems.HANDHELD_FABRICATION_TERMINAL.get());
         // An Energy Storage Drive out of a holder is a battery item.
         for (StorageTier tier : StorageTier.REGISTERED) {
             event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new EnergyDrives.Handler(access), ModItems.storageDrive(ResourceType.ENERGY, tier).get());
