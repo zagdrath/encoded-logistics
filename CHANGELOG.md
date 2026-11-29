@@ -23,6 +23,8 @@ number and date. How to cut a release is in [docs/RELEASING.md](docs/RELEASING.m
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-11-29
+
 ### Added
 
 - **Handheld Fabrication Terminal:** a Handheld Terminal with the Fabrication Terminal's crafting grid. It links,
@@ -522,7 +524,8 @@ The first release. Needs Minecraft 26.3 and NeoForge 26.3.0.0-beta or later. JEI
   log says why.
 - **JEI and Jade** support throughout.
 
-[Unreleased]: https://github.com/zagdrath/encoded-logistics/compare/v1.5.0+26.3...HEAD
+[Unreleased]: https://github.com/zagdrath/encoded-logistics/compare/v1.6.0+26.3...HEAD
+[1.6.0]: https://github.com/zagdrath/encoded-logistics/compare/v1.5.0+26.3...v1.6.0+26.3
 [1.5.0]: https://github.com/zagdrath/encoded-logistics/compare/v1.4.1+26.3...v1.5.0+26.3
 [1.4.1]: https://github.com/zagdrath/encoded-logistics/compare/v1.4.0+26.3...v1.4.1+26.3
 [1.4.0]: https://github.com/zagdrath/encoded-logistics/compare/v1.3.1+26.3...v1.4.0+26.3

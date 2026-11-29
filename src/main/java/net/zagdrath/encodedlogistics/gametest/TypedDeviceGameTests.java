@@ -192,8 +192,9 @@ final class TypedDeviceGameTests {
                 .thenIdle(4)
                 .thenExecute(() -> {
                     long now = energyAt(helper, TARGET);
-                    // 1,024 FE a tick without Throughput Modules.
-                    helper.assertTrue(now < before[0] && before[0] - now <= 4 * 1_024 + 1_024, "Bank went " + before[0] + " -> " + now);
+                    // At most portEnergyRates[0] FE a tick without Throughput Modules (one tick's slack for where it started).
+                    int rate = part(helper, PortPart.class).rate();
+                    helper.assertTrue(now < before[0] && before[0] - now <= 4L * rate + rate, "Bank went " + before[0] + " -> " + now + " (rate " + rate + ")");
                     helper.getBlockEntity(CABLE, CableBlockEntity.class).setAttachment(Direction.SOUTH, CableAttachments.Attachment.NONE);
                     helper.setBlock(TARGET, ModBlocks.LITHOGRAPHY_PRESS.get());
                     mount(helper, PartType.EGRESS_PORT);
