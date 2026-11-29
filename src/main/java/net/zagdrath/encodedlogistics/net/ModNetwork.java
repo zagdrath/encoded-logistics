@@ -10,7 +10,9 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetwork {
-    private static final String VERSION = "12";
+    // Bump whenever a payload's wire format changes, so a mismatched client and server refuse each other at login
+    // instead of disconnecting mid-game on a packet they read differently (13: TerminalRecipePayload's craftMissing).
+    private static final String VERSION = "13";
 
     private ModNetwork() {}
 

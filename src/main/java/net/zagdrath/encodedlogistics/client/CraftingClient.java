@@ -25,12 +25,15 @@ public final class CraftingClient {
         Minecraft.getInstance().gui.setScreen(new CraftAmountScreen(terminal, menu, key));
     }
 
-    // A plan came: shown on the plan screen (opened from the amount screen), or the job it started is shown.
+    // A plan came: the amount screen's preview, or, answering its Next, shown on the plan screen; or the job it started
+    // is shown.
     public static void plan(CraftPlanPayload payload) {
         Minecraft minecraft = Minecraft.getInstance();
         Screen screen = minecraft.gui.screen();
         if (screen instanceof CraftAmountScreen amount && amount.containerId() == payload.containerId()) {
-            minecraft.gui.setScreen(new CraftPlanScreen(amount.terminal(), amount.menu(), payload));
+            if (amount.receive(payload)) {
+                minecraft.gui.setScreen(new CraftPlanScreen(amount.terminal(), amount.menu(), payload));
+            }
         } else if (screen instanceof CraftPlanScreen plan && plan.containerId() == payload.containerId()) {
             if (payload.started().isPresent()) {
                 CraftPlanPayload.Started started = payload.started().get();

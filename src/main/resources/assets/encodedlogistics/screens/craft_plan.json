@@ -37,7 +37,7 @@
   "scheduler": {
    "left": 8,
    "top": 168,
-   "width": 104,
+   "width": 90,
    "height": 18,
    "button": {
     "sprite": "common/button_wide",
@@ -50,10 +50,27 @@
     ]
    }
   },
-  "start": {
-   "left": 118,
+  "back": {
+   "left": 100,
    "top": 168,
-   "width": 46,
+   "width": 36,
+   "height": 18,
+   "button": {
+    "sprite": "common/button_wide",
+    "hover": "common/button_wide_hover",
+    "pressed": "common/button_wide_pressed",
+    "disabled": "common/button_wide_disabled",
+    "nine_slice": [
+     3,
+     3
+    ]
+   },
+   "text": "gui.encodedlogistics.craft.back"
+  },
+  "start": {
+   "left": 138,
+   "top": 168,
+   "width": 36,
    "height": 18,
    "button": {
     "sprite": "common/button_wide",
@@ -69,9 +86,9 @@
    "disabled_when_missing": true
   },
   "cancel": {
-   "left": 166,
+   "left": 176,
    "top": 168,
-   "width": 46,
+   "width": 36,
    "height": 18,
    "button": {
     "sprite": "common/button_wide",

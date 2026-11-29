@@ -23,6 +23,19 @@ number and date. How to cut a release is in [docs/RELEASING.md](docs/RELEASING.m
 
 ## [Unreleased]
 
+### Added
+
+- **Craft amount shows whether it can be made:** under the buttons, a moment after the amount stops changing: "Can
+  craft", "Can't craft: N missing", or why it can't start (no Scheduler, none with room).
+- **Back on the craft plan:** returns to the amount screen with the amount kept; Cancel still returns to the terminal.
+
+### Fixed
+
+- **Terminals show durability bars** on damaged tools and armour in the grid (and on the craft plan).
+- **Disconnect from JEI's "+" with a 1.4.x server:** 1.5.0 changed the recipe-transfer packet without bumping the
+  network version, so a 1.5.0 client could join a 1.4.x server and be kicked ("found 1 bytes extra") on its first JEI
+  transfer. The network version is now bumped: client and server must both be on this version.
+
 ## [1.5.0] - 2026-10-19
 
 ### Added

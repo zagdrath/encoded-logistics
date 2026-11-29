@@ -35,7 +35,7 @@ import net.zagdrath.encodedlogistics.terminal.TerminalItems;
 // The crafting plan (screens/craft_plan.json): the ingredient tree (click the arrow to fold a branch) with, for each
 // item, how many are in storage (Have), will be made (Make) and are missing (Miss); how many are missing, top right;
 // the Scheduler to use (click to cycle: Auto or one of the network's); Start (only with nothing missing and a Scheduler
-// with room for the job) and Cancel, back to the terminal. What's on tape counts as Have, in light blue with the tape
+// with room for the job), Back (to the amount screen, keeping the amount) and Cancel, back to the terminal. What's on tape counts as Have, in light blue with the tape
 // marker (terminal/cold_items.json); the recall time shows top right and under the tree.
 public class CraftPlanScreen extends Screen {
     private static final Identifier BACKGROUND = EncodedLogistics.id("textures/gui/craft_plan.png");
@@ -47,7 +47,7 @@ public class CraftPlanScreen extends Screen {
     private static final int WIDTH = 220, HEIGHT = 196, TREE_X = 10, TREE_Y = 44, ROWS = 6, ROW = 18, INDENT = 8, MAX_INDENT = 6;
     private static final int HAVE_X = 112, MAKE_X = 142, MISS_X = 172, HEADER_Y = 31, TREE_WIDTH = 192;
     private static final int SCROLL_X = 205, SCROLL_Y = 29, SCROLL_H = 130, THUMB_W = 6, THUMB_H = 15;
-    private static final int BUTTON_Y = 168, BUTTON_H = 18, SCHEDULER_X = 8, SCHEDULER_W = 104, START_X = 118, CANCEL_X = 166, SMALL_W = 46;
+    private static final int BUTTON_Y = 168, BUTTON_H = 18, SCHEDULER_X = 8, SCHEDULER_W = 90, BACK_X = 100, START_X = 138, CANCEL_X = 176, SMALL_W = 36;
 
     private final Screen terminal;
     private final AccessTerminalMenu menu;
@@ -137,7 +137,7 @@ public class CraftPlanScreen extends Screen {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
         graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, left, top, 0.0F, 0.0F, WIDTH, HEIGHT, 256, 256);
         graphics.text(font, title, left + 8, top + 5, PartScreens.TEXT, false);
-        Component status = status();
+        Component status = status(plan);
         boolean recall = plan.canStart() && plan.recallTicks() > 0;
         graphics.text(font, status, left + 212 - font.width(status), top + 18, recall ? TAPE_BLUE : plan.canStart() ? PartScreens.ACCENT : PartScreens.ERROR,
                 false);
@@ -179,6 +179,8 @@ public class CraftPlanScreen extends Screen {
 
         PartScreens.wideButton(graphics, font, left + SCHEDULER_X, top + BUTTON_Y, SCHEDULER_W, BUTTON_H, schedulerText(), !plan.schedulers().isEmpty(),
                 mouseX, mouseY);
+        PartScreens.wideButton(graphics, font, left + BACK_X, top + BUTTON_Y, SMALL_W, BUTTON_H, Component.translatable("gui.encodedlogistics.craft.back"),
+                true, mouseX, mouseY);
         PartScreens.wideButton(graphics, font, left + START_X, top + BUTTON_Y, SMALL_W, BUTTON_H, Component.translatable("gui.encodedlogistics.craft.start"),
                 plan.canStart() && !waiting, mouseX, mouseY);
         PartScreens.wideButton(graphics, font, left + CANCEL_X, top + BUTTON_Y, SMALL_W, BUTTON_H, Component.translatable("gui.encodedlogistics.craft.cancel"),
@@ -191,7 +193,8 @@ public class CraftPlanScreen extends Screen {
         }
     }
 
-    private Component status() {
+    // The plan's verdict, top right (and on the amount screen when it can't start for want of a Scheduler).
+    static Component status(CraftPlanPayload plan) {
         if (plan.lines().isEmpty()) {
             return Component.translatable("gui.encodedlogistics.terminal.offline");
         }
@@ -287,6 +290,10 @@ public class CraftPlanScreen extends Screen {
             if (PartScreens.over(mx, my, left + SCHEDULER_X, top + BUTTON_Y, SCHEDULER_W, BUTTON_H) && !plan.schedulers().isEmpty()) {
                 scheduler = scheduler + 1 >= plan.schedulers().size() ? -1 : scheduler + 1;
                 request(false);
+                return true;
+            }
+            if (PartScreens.over(mx, my, left + BACK_X, top + BUTTON_Y, SMALL_W, BUTTON_H)) {
+                minecraft.gui.setScreen(new CraftAmountScreen(terminal, menu, plan.key(), plan.amount()));
                 return true;
             }
             if (PartScreens.over(mx, my, left + START_X, top + BUTTON_Y, SMALL_W, BUTTON_H) && plan.canStart() && !waiting) {

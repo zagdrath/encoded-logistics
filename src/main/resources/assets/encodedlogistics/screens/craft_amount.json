@@ -91,6 +91,16 @@
    "left": 8,
    "top": 5,
    "color": "TEXT"
+  },
+  "status": {
+   "left": 8,
+   "top": 76,
+   "colors": {
+    "checking": "TEXT_MUTED",
+    "can": "ACCENT",
+    "cannot": "ERROR",
+    "blocked": "WARNING"
+   }
   }
  }
 }

@@ -39,6 +39,8 @@ public final class ResourceRender {
     public static void icon(GuiGraphicsExtractor graphics, StorageKey key, int x, int y) {
         if (key.isItem()) {
             graphics.item(key.stack(), x, y);
+            // The durability bar (and cooldown); a key's stack is always one, so no count is drawn.
+            graphics.itemDecorations(Minecraft.getInstance().font, key.stack(), x, y);
             return;
         }
         if (key.is(ResourceType.ENERGY)) {
